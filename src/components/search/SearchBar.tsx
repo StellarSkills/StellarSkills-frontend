@@ -89,7 +89,7 @@ export function SearchBar({
         type: 'course',
         id: `course-${course.id}`,
         label: course.title,
-        subtitle: course.instructor?.name || 'Hamplard Instructor',
+        subtitle: course.instructor?.name || 'StellarSkills Instructor',
         data: course,
       }));
 

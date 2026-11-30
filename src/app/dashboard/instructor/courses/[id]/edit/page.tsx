@@ -508,7 +508,7 @@ export default function CourseEditPage() {
             disabled={isSubmitting || isSaving || !canSubmitForReview}
             title={
               canSubmitForReview
-                ? 'Send this course to the Hamplard review team'
+                ? 'Send this course to the StellarSkills review team'
                 : 'Only draft courses can be submitted for review'
             }
           >
@@ -703,7 +703,7 @@ export default function CourseEditPage() {
             <div>
               <span className="label">Platform fee</span>
               <p className="rounded-xl border border-ink-100 bg-ink-50 px-3.5 py-2.5 text-sm text-ink-600">
-                {course.platformFeePercent}% — set by Hamplard and cannot be changed.
+                {course.platformFeePercent}% — set by StellarSkills and cannot be changed.
               </p>
             </div>
           </div>
@@ -806,7 +806,7 @@ export default function CourseEditPage() {
                 Ready to publish?
               </h2>
               <p className="mt-1.5 text-sm text-ink-600">
-                Submitting sends this course to the Hamplard review team. You can
+                Submitting sends this course to the StellarSkills review team. You can
                 keep editing it while it is under review.
               </p>
               <button

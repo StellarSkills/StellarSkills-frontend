@@ -22,7 +22,7 @@ const CertificateLogo = ({ className }: { className?: string }) => (
       <Award size={32} />
     </div>
     <span className="text-3xl font-display font-bold text-hamplard-deep tracking-tight">
-      Hamplard
+      StellarSkills
     </span>
   </div>
 );

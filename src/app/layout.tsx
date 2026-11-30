@@ -37,7 +37,7 @@ const jetBrainsMono = JetBrains_Mono({
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
-  title: { default: 'Hamplard', template: '%s | Hamplard' },
+  title: { default: 'StellarSkills', template: '%s | StellarSkills' },
   description: siteConfig.description,
   applicationName: siteConfig.name,
   keywords: [
@@ -48,7 +48,7 @@ export const metadata: Metadata = {
     'baking course',
     'photography course',
     'Africa e-learning',
-    'Hamplard',
+    'StellarSkills',
   ],
   icons: {
     icon: '/favicon.svg',
@@ -59,7 +59,7 @@ export const metadata: Metadata = {
   manifest: '/manifest.json',
   appleWebApp: {
     capable: true,
-    title: 'Hamplard',
+    title: 'StellarSkills',
     statusBarStyle: 'default',
   },
   alternates: { canonical: siteUrl },

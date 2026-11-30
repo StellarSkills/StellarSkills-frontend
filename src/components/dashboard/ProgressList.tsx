@@ -259,7 +259,7 @@ export default function ProgressList({ enrollments }: { enrollments: Enrollment[
             <div className="space-y-3">
               <a
                 href={`https://wa.me/?text=${encodeURIComponent(
-                  `I'm ${shareItem.percent}% through "${shareItem.enrollment.course.title}" on Hamplard! 🎓 Check out my progress: ${getShareUrl(shareItem)}`
+                  `I'm ${shareItem.percent}% through "${shareItem.enrollment.course.title}" on StellarSkills! 🎓 Check out my progress: ${getShareUrl(shareItem)}`
                 )}`}
                 target="_blank"
                 rel="noopener noreferrer"
@@ -276,7 +276,7 @@ export default function ProgressList({ enrollments }: { enrollments: Enrollment[
               <div className="pt-2">
                 <p className="text-xs text-ink-500 mb-2 font-medium">Or share to other platforms:</p>
                 <SocialShare
-                  shareText={`I'm ${shareItem.percent}% through "${shareItem.enrollment.course.title}" on Hamplard!`}
+                  shareText={`I'm ${shareItem.percent}% through "${shareItem.enrollment.course.title}" on StellarSkills!`}
                   courseTitle={shareItem.enrollment.course.title}
                   size="md"
                 />

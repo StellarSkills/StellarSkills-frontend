@@ -8,7 +8,7 @@ import type { Metadata } from 'next';
 export const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL ?? 'https://hamplard.com').replace(/\/+$/, '');
 
 export const siteConfig = {
-  name: 'Hamplard',
+  name: 'StellarSkills',
   url: siteUrl,
   description:
     'Learn practical skills — tailoring, makeup, baking, photography and more. Africa\'s online vocational skills platform.',
@@ -51,7 +51,7 @@ export function absoluteUrl(path: string = '/'): string {
 }
 
 type PageSeo = {
-  /** Page-level title; the root layout appends " | Hamplard". */
+  /** Page-level title; the root layout appends " | StellarSkills". */
   title?: string;
   description?: string;
   /** Path this page is canonically served from, e.g. `/courses`. */
@@ -64,7 +64,7 @@ type PageSeo = {
 
 /**
  * Builds the per-page metadata block: canonical, Open Graph and Twitter Card.
- * Open Graph titles are spelled out in full because the `%s | Hamplard` template
+ * Open Graph titles are spelled out in full because the `%s | StellarSkills` template
  * only applies to the `<title>` tag, not to og:title / twitter:title.
  */
 export function buildMetadata({

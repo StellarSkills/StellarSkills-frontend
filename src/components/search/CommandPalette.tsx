@@ -41,7 +41,7 @@ const PAGES: CommandItem[] = [
   { id: 'page:notifications', kind: 'page', title: 'Notifications', href: '/notifications' },
   { id: 'page:settings', kind: 'page', title: 'Settings', href: '/dashboard/settings' },
   { id: 'page:cart', kind: 'page', title: 'Cart', href: '/cart' },
-  { id: 'page:teach', kind: 'page', title: 'Teach on Hamplard', href: '/teach' },
+  { id: 'page:teach', kind: 'page', title: 'Teach on StellarSkills', href: '/teach' },
   { id: 'page:help', kind: 'page', title: 'Help center', href: '/help' },
   { id: 'page:contact', kind: 'page', title: 'Contact us', href: '/contact' },
 ];

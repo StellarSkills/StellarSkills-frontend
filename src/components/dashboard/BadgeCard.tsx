@@ -230,7 +230,7 @@ export function BadgeCard({ badge, onSelect, className = '' }: BadgeCardProps) {
                   Share your achievement
                 </p>
                 <SocialShare
-                  shareText={`I just earned the "${badge.title}" badge on Hamplard! Check out my learning milestone.`}
+                  shareText={`I just earned the "${badge.title}" badge on StellarSkills! Check out my learning milestone.`}
                   courseTitle={badge.title}
                   size="sm"
                 />

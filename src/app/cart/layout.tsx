@@ -3,7 +3,7 @@ import { buildMetadata } from '@/lib/seo';
 
 export const metadata: Metadata = buildMetadata({
   title: 'Shopping Cart',
-  description: 'View and manage items in your cart on Hamplard.',
+  description: 'View and manage items in your cart on StellarSkills.',
   path: '/cart',
   noIndex: true,
 });

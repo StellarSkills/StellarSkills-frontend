@@ -103,7 +103,7 @@ function VerifyCertificateContent() {
             Verify Certificate
           </h1>
           <p className="mt-3 text-base text-slate-600 max-w-xl mx-auto">
-            Verify authentic Hamplard course certificates and credentials anchored on the Stellar blockchain.
+            Verify authentic StellarSkills course certificates and credentials anchored on the Stellar blockchain.
           </p>
         </div>
 
@@ -164,7 +164,7 @@ function VerifyCertificateContent() {
                 </div>
                 <div>
                   <h2 className="text-lg font-semibold leading-tight">Official Certificate of Completion</h2>
-                  <p className="text-xs text-emerald-100">Hamplard Learning Credential</p>
+                  <p className="text-xs text-emerald-100">StellarSkills Learning Credential</p>
                 </div>
               </div>
               <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-800 border border-emerald-200">
@@ -200,7 +200,7 @@ function VerifyCertificateContent() {
                   <div className="flex items-center gap-2">
                     <BookOpen className="w-4 h-4 text-slate-400" />
                     <p className="text-lg font-bold text-slate-900">
-                      {certificate.courseTitle || certificate.course?.title || 'Hamplard Course'}
+                      {certificate.courseTitle || certificate.course?.title || 'StellarSkills Course'}
                     </p>
                   </div>
                   {certificate.course?.instructor?.name && (

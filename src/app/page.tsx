@@ -9,7 +9,7 @@ import type { Testimonial } from "@/components/home";
 const DEFAULT_OG_IMAGE = "/hamplard-og.svg";
 
 export const metadata: Metadata = buildMetadata({
-  title: "Hamplard",
+  title: "StellarSkills",
   description:
     "Learn practical skills — tailoring, makeup, baking, photography and more. Africa's online vocational skills platform.",
   path: "/",

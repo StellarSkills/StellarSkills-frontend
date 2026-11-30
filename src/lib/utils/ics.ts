@@ -98,8 +98,8 @@ function getFirstOccurrenceDate(
  */
 export function generateRecurringIcs(options: StudyReminderIcsOptions): string {
   const {
-    title = 'Hamplard Study Reminder 🎓',
-    description = 'Time to learn! Open Hamplard and continue your practical skills course: https://hamplard.com',
+    title = 'StellarSkills Study Reminder 🎓',
+    description = 'Time to learn! Open StellarSkills and continue your practical skills course: https://hamplard.com',
     days,
     time,
     durationMinutes = 45,
@@ -126,7 +126,7 @@ export function generateRecurringIcs(options: StudyReminderIcsOptions): string {
   const icsLines = [
     'BEGIN:VCALENDAR',
     'VERSION:2.0',
-    'PRODID:-//Hamplard//Study Reminder//EN',
+    'PRODID:-//StellarSkills//Study Reminder//EN',
     'CALSCALE:GREGORIAN',
     'METHOD:PUBLISH',
     'BEGIN:VEVENT',
@@ -140,7 +140,7 @@ export function generateRecurringIcs(options: StudyReminderIcsOptions): string {
     'STATUS:CONFIRMED',
     'BEGIN:VALARM',
     'ACTION:DISPLAY',
-    'DESCRIPTION:Hamplard study session starting',
+    'DESCRIPTION:StellarSkills study session starting',
     'TRIGGER:-PT10M',
     'END:VALARM',
     'END:VEVENT',
@@ -155,8 +155,8 @@ export function generateRecurringIcs(options: StudyReminderIcsOptions): string {
  */
 export function generateGoogleCalendarUrl(options: StudyReminderIcsOptions): string {
   const {
-    title = 'Hamplard Study Reminder 🎓',
-    description = 'Time to learn! Open Hamplard and continue your practical skills course: https://hamplard.com',
+    title = 'StellarSkills Study Reminder 🎓',
+    description = 'Time to learn! Open StellarSkills and continue your practical skills course: https://hamplard.com',
     days,
     time,
     durationMinutes = 45,
@@ -194,7 +194,7 @@ export function generateSingleEventIcs(options: {
   durationMinutes?: number;
   location?: string;
 }): string {
-  const { title, description, startDate, durationMinutes = 60, location = 'Hamplard Live Room' } = options;
+  const { title, description, startDate, durationMinutes = 60, location = 'StellarSkills Live Room' } = options;
   const endDate = new Date(startDate.getTime() + durationMinutes * 60 * 1000);
 
   const dtStamp = formatIcsDate(new Date());
@@ -205,7 +205,7 @@ export function generateSingleEventIcs(options: {
   const icsLines = [
     'BEGIN:VCALENDAR',
     'VERSION:2.0',
-    'PRODID:-//Hamplard//Live Session//EN',
+    'PRODID:-//StellarSkills//Live Session//EN',
     'CALSCALE:GREGORIAN',
     'METHOD:PUBLISH',
     'BEGIN:VEVENT',
@@ -239,7 +239,7 @@ export function generateGoogleCalendarUrlForSingleEvent(options: {
   durationMinutes?: number;
   location?: string;
 }): string {
-  const { title, description, startDate, durationMinutes = 60, location = 'Hamplard Live' } = options;
+  const { title, description, startDate, durationMinutes = 60, location = 'StellarSkills Live' } = options;
   const endDate = new Date(startDate.getTime() + durationMinutes * 60 * 1000);
   const startUtc = formatIcsDate(startDate);
   const endUtc = formatIcsDate(endDate);

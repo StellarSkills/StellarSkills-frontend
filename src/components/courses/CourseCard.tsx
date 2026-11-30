@@ -41,7 +41,7 @@ export function CourseCard({
 
   // The instructor's name links to their public profile (Issue #415). When the
   // course carries no usable instructor identifier the name stays plain text.
-  const instructorName = course.instructor?.name ?? 'Hamplard Instructor';
+  const instructorName = course.instructor?.name ?? 'StellarSkills Instructor';
   const instructorHref = courseInstructorPath(course);
 
   // Warm the router cache for the course page once the pointer has rested

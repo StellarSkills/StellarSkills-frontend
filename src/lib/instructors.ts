@@ -11,7 +11,7 @@ import type { Course, Instructor, InstructorSort } from '@/types';
  */
 
 /** Fallback display name when the API does not provide one. */
-export const UNKNOWN_INSTRUCTOR_NAME = 'Hamplard Instructor';
+export const UNKNOWN_INSTRUCTOR_NAME = 'StellarSkills Instructor';
 
 /**
  * The identifier used in `/instructors/[id]`.

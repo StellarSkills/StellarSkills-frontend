@@ -6,7 +6,7 @@ import type { Achievement } from '@/types';
 const earnedBadge: Achievement = {
   id: 'first-lesson',
   title: 'First Step',
-  description: 'Completed your first lesson on Hamplard.',
+  description: 'Completed your first lesson on StellarSkills.',
   criteria: 'Complete any 1 lesson in any enrolled course.',
   icon: 'BookOpen',
   category: 'learning',

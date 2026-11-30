@@ -77,7 +77,7 @@ export function ReportModal({ project, isOpen, onClose }: ReportModalProps) {
             <CheckCircle2 className="mx-auto h-12 w-12 text-emerald-500 animate-in zoom-in" />
             <h3 className="font-display text-lg font-bold text-ink-900">Thank you</h3>
             <p className="text-xs text-ink-500 max-w-xs mx-auto">
-              Your report has been logged. We strive to keep Hamplard an inspiring and safe community.
+              Your report has been logged. We strive to keep StellarSkills an inspiring and safe community.
             </p>
           </div>
         ) : (

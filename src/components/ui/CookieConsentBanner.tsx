@@ -71,7 +71,7 @@ export function CookieConsentBanner() {
   const savePreferences = (
     nextPreferences: CookiePreferences,
     toastTitle = 'Cookie preferences saved',
-    toastDescription = 'Your cookie choices have been updated for Hamplard.',
+    toastDescription = 'Your cookie choices have been updated for StellarSkills.',
   ) => {
     writeConsent(nextPreferences);
     setPreferences(nextPreferences);

@@ -152,7 +152,7 @@ function ShoppingCartContent({ isOpen = true, onClose }: ShoppingCartProps) {
                     {item.course.title}
                   </h3>
                   <p className="text-xs text-ink-500 mt-1">
-                    by {item.course.instructor?.name || 'Hamplard Instructor'}
+                    by {item.course.instructor?.name || 'StellarSkills Instructor'}
                   </p>
                   <p className="text-base font-bold text-hamplard-primary mt-2">
                     {formatUsdc(item.course.price)}

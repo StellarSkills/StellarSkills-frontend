@@ -1,4 +1,4 @@
-// Hamplard service worker — lesson download + offline progress queue
+// StellarSkills service worker — lesson download + offline progress queue
 
 const CACHE_VERSION = 'v1';
 const LESSON_CACHE = `hamplard-lessons-${CACHE_VERSION}`;
@@ -74,7 +74,7 @@ async function flushProgressQueue() {
 }
 /* eslint-disable no-restricted-globals */
 /**
- * Hamplard service worker.
+ * StellarSkills service worker.
  *
  * Responsibilities:
  *  - Serve the app shell so the dashboard loads without a connection.

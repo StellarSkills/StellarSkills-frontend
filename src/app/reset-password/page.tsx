@@ -82,7 +82,7 @@ function ResetPasswordForm() {
     return (
       <div className="w-full max-w-md bg-white rounded-3xl shadow-lg p-6 sm:p-10">
         <Link href="/" className="mb-8 inline-block font-display text-3xl font-bold text-[#26215C]">
-          Hamplard
+          StellarSkills
         </Link>
         <div className="flex items-center justify-center mb-6">
           <div className="w-16 h-16 bg-red-50 rounded-full flex items-center justify-center">
@@ -107,7 +107,7 @@ function ResetPasswordForm() {
     return (
       <div className="w-full max-w-md bg-white rounded-3xl shadow-lg p-6 sm:p-10">
         <Link href="/" className="mb-8 inline-block font-display text-3xl font-bold text-[#26215C]">
-          Hamplard
+          StellarSkills
         </Link>
         <div className="flex items-center justify-center mb-6">
           <div className="w-16 h-16 bg-emerald-50 rounded-full flex items-center justify-center">
@@ -125,7 +125,7 @@ function ResetPasswordForm() {
   return (
     <div className="w-full max-w-md bg-white rounded-3xl shadow-lg p-6 sm:p-10">
       <Link href="/" className="mb-8 inline-block font-display text-3xl font-bold text-[#26215C]">
-        Hamplard
+        StellarSkills
       </Link>
       <h1 className="mb-2 text-3xl font-bold text-[#26215C]">Set new password</h1>
       <p className="mb-6 text-sm text-[#554F99]">

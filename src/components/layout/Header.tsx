@@ -78,7 +78,7 @@ function deriveSubcategories(courses: Course[], categoryName: string) {
 
 const NAV_LINKS = [
   { label: 'Courses', href: '/dashboard/courses' },
-  { label: 'Teach on Hamplard', href: '/teach' },
+  { label: 'Teach on StellarSkills', href: '/teach' },
   { label: 'Team Plans', href: '/teams' },
 ] as const;
 
@@ -313,7 +313,7 @@ export function Header() {
           href="/"
           className="flex-shrink-0 font-display text-xl font-semibold tracking-tight text-white"
         >
-          Hamplard
+          StellarSkills
         </Link>
 
         {/* ── Desktop center: categories mega-menu + search ── */}
@@ -449,7 +449,7 @@ export function Header() {
                               {activeFeaturedCourse.title}
                             </p>
                             <p className="mt-1 truncate text-xs text-ink-500">
-                              {activeFeaturedCourse.instructor.name ?? 'Hamplard instructor'}
+                              {activeFeaturedCourse.instructor.name ?? 'StellarSkills instructor'}
                             </p>
                             {activeFeaturedCourse.rating != null && (
                               <p className="mt-2 text-xs font-semibold text-saffron-700">
@@ -713,7 +713,7 @@ export function Header() {
         )}
       >
         <div className="flex items-center justify-between border-b border-white/10 px-4 py-4">
-          <span className="font-display text-lg font-semibold text-white">Hamplard</span>
+          <span className="font-display text-lg font-semibold text-white">StellarSkills</span>
           <button
             type="button"
             onClick={() => setMobileOpen(false)}

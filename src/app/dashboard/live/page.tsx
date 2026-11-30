@@ -164,7 +164,7 @@ export default function LiveSessionsPage() {
         description: `${session.description}\n\nInstructor: ${session.instructorName}\nJoin URL: ${session.joinUrl || 'https://hamplard.com'}`,
         startDate: new Date(session.scheduledAt),
         durationMinutes: session.durationMinutes,
-        location: 'Hamplard Live Classroom',
+        location: 'StellarSkills Live Classroom',
       });
       downloadIcsFile(`hamplard-session-${session.id}.ics`, ics);
       toast.success({ title: 'Calendar Exported', description: 'Calendar invite (.ics) downloaded' });
@@ -179,10 +179,10 @@ export default function LiveSessionsPage() {
     try {
       const url = generateGoogleCalendarUrlForSingleEvent({
         title: session.title,
-        description: `${session.description}\n\nInstructor: ${session.instructorName}\nCourse: ${session.courseTitle || 'Hamplard'}`,
+        description: `${session.description}\n\nInstructor: ${session.instructorName}\nCourse: ${session.courseTitle || 'StellarSkills'}`,
         startDate: new Date(session.scheduledAt),
         durationMinutes: session.durationMinutes,
-        location: 'Hamplard Live Classroom',
+        location: 'StellarSkills Live Classroom',
       });
       window.open(url, '_blank', 'noopener,noreferrer');
     } catch (err) {
@@ -504,7 +504,7 @@ export default function LiveSessionsPage() {
                       />
                     ) : (
                       <div className="h-full w-full flex items-center justify-center bg-gradient-to-br from-ink-800 to-ink-950 text-saffron-400 text-3xl font-bold">
-                        Hamplard
+                        StellarSkills
                       </div>
                     )}
                     <div className="absolute inset-0 bg-ink-950/30 group-hover:bg-ink-950/10 transition-colors flex items-center justify-center">

@@ -1503,7 +1503,7 @@ export const DEFAULT_ACHIEVEMENTS: Achievement[] = [
   {
     id: "first-lesson",
     title: "First Step",
-    description: "Completed your first lesson on Hamplard.",
+    description: "Completed your first lesson on StellarSkills.",
     criteria: "Complete any 1 lesson in any enrolled course.",
     icon: "BookOpen",
     category: "learning",
@@ -2098,7 +2098,7 @@ export const showcaseApi = {
     } catch {
       return {
         success: true,
-        message: 'Project has been reported to moderators. Thank you for keeping Hamplard safe.',
+        message: 'Project has been reported to moderators. Thank you for keeping StellarSkills safe.',
       };
     }
   },

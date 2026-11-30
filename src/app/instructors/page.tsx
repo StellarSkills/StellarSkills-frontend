@@ -6,7 +6,7 @@ import { InstructorsClient } from './InstructorsClient';
 export const metadata: Metadata = buildMetadata({
   title: 'Instructors',
   description:
-    'Browse the instructors teaching on Hamplard — master tailors, makeup artists, pastry chefs, photographers and more. Find the right teacher for the skill you want to learn.',
+    'Browse the instructors teaching on StellarSkills — master tailors, makeup artists, pastry chefs, photographers and more. Find the right teacher for the skill you want to learn.',
   path: '/instructors',
 });
 

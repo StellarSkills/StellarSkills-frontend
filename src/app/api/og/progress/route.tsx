@@ -55,7 +55,7 @@ export async function GET(request: Request) {
               </div>
               <div style={{ display: 'flex', flexDirection: 'column' }}>
                 <span style={{ fontSize: '24px', fontWeight: 800, letterSpacing: '-0.5px' }}>
-                  Hamplard
+                  StellarSkills
                 </span>
                 <span
                   style={{
@@ -178,7 +178,7 @@ export async function GET(request: Request) {
               color: '#9CA3AF',
             }}
           >
-            <span>Learn real-world vocational craft on Hamplard</span>
+            <span>Learn real-world vocational craft on StellarSkills</span>
             <span style={{ color: '#FBBF24', fontWeight: 600 }}>hamplard.com</span>
           </div>
         </div>

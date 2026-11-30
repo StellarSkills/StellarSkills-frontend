@@ -3,7 +3,7 @@ import { buildMetadata } from '@/lib/seo';
 
 export const metadata: Metadata = buildMetadata({
   title: 'Reset Password',
-  description: 'Reset your Hamplard account password.',
+  description: 'Reset your StellarSkills account password.',
   path: '/reset-password',
   noIndex: true,
 });
