@@ -90,13 +90,13 @@ export function ReportModal({ project, isOpen, onClose }: ReportModalProps) {
                 <h3 id="report-modal-title" className="font-display text-base font-bold text-ink-900">
                   Report Project
                 </h3>
-                <p className="text-xs text-ink-500 line-clamp-1">"{project.title}"</p>
+                <p className="text-xs text-ink-500 line-clamp-1">&quot;{project.title}&quot;</p>
               </div>
             </div>
 
             <div className="space-y-3">
-              <label className="label text-xs">Reason for reporting</label>
-              <div className="space-y-2" role="radiogroup" aria-label="Report reason">
+              <p id="report-reason-label" className="label text-xs">Reason for reporting</p>
+              <div className="space-y-2" role="radiogroup" aria-labelledby="report-reason-label">
                 {REPORT_REASONS.map((r) => (
                   <label
                     key={r}

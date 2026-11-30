@@ -1,4 +1,3 @@
-import { apiClient } from './client';
 import { apiClient } from "./client";
 import { getApiUrl } from "./config";
 import type {
@@ -28,16 +27,11 @@ import type {
   PaginatedResponse,
   Review,
   SavedPaymentMethod,
-  CourseModule,
   ShowcaseProject,
   ShowcaseComment,
   StudentDetail,
   StudentEnrollmentRow,
   SubmitShowcasePayload,
-  Instructor,
-  InstructorProfile,
-  InstructorSort,
-  Review,
   User,
 } from '@/types';
 import {
@@ -1054,6 +1048,25 @@ export const promoCodesApi = {
 // these endpoints. Only Stripe's non-sensitive card summary is stored.
 const paymentMethodsStorageKey = () => `${PAYMENT_METHODS_STORAGE_KEY}:${currentUserKey()}`;
 const readSavedPaymentMethods = () => readStorage<SavedPaymentMethod[]>(paymentMethodsStorageKey(), []);
+const shouldUseSavedPaymentMethods = (error: unknown): boolean => {
+  if (
+    typeof error !== 'object' ||
+    error === null ||
+    !('response' in error) ||
+    error.response == null
+  ) {
+    return true;
+  }
+
+  const response = error.response;
+  return (
+    typeof response === 'object' &&
+    response !== null &&
+    'status' in response &&
+    response.status === 404
+  );
+};
+
 const writeSavedPaymentMethods = (methods: SavedPaymentMethod[]) => {
   // Exactly one default whenever any card is saved.
   const withDefault = methods.length > 0 && !methods.some((m) => m.isDefault)
@@ -1068,7 +1081,8 @@ export const paymentMethodsApi = {
     try {
       const { data } = await apiClient.get<ApiResponse<SavedPaymentMethod[]>>('/payment-methods');
       return data.data;
-    } catch {
+    } catch (error) {
+      if (!shouldUseSavedPaymentMethods(error)) throw error;
       return readSavedPaymentMethods();
     }
   },
@@ -1079,7 +1093,8 @@ export const paymentMethodsApi = {
         paymentMethodId: payload.id,
       });
       return data.data;
-    } catch {
+    } catch (error) {
+      if (!shouldUseSavedPaymentMethods(error)) throw error;
       const stored = readSavedPaymentMethods();
       const method: SavedPaymentMethod = {
         ...payload,
@@ -1094,7 +1109,11 @@ export const paymentMethodsApi = {
   remove: async (paymentMethodId: string): Promise<void> => {
     try {
       await apiClient.delete(`/payment-methods/${paymentMethodId}`);
-    } catch {
+      writeSavedPaymentMethods(
+        readSavedPaymentMethods().filter((method) => method.id !== paymentMethodId),
+      );
+    } catch (error) {
+      if (!shouldUseSavedPaymentMethods(error)) throw error;
       writeSavedPaymentMethods(readSavedPaymentMethods().filter((m) => m.id !== paymentMethodId));
     }
   },
@@ -1102,7 +1121,14 @@ export const paymentMethodsApi = {
   setDefault: async (paymentMethodId: string): Promise<void> => {
     try {
       await apiClient.patch(`/payment-methods/${paymentMethodId}/default`);
-    } catch {
+      writeSavedPaymentMethods(
+        readSavedPaymentMethods().map((method) => ({
+          ...method,
+          isDefault: method.id === paymentMethodId,
+        })),
+      );
+    } catch (error) {
+      if (!shouldUseSavedPaymentMethods(error)) throw error;
       writeSavedPaymentMethods(
         readSavedPaymentMethods().map((m) => ({ ...m, isDefault: m.id === paymentMethodId })),
       );

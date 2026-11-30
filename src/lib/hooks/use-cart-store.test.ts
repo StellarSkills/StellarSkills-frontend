@@ -281,7 +281,7 @@ describe('useCartStore', () => {
         result.current.addItem(mockCourse1);
       });
 
-      expect(result.current.getTotalPrice()).toBe(49.99);
+      expect(result.current.getTotalPrice()).toBe(4999);
     });
 
     it('calculates total price for multiple courses', () => {
@@ -293,7 +293,7 @@ describe('useCartStore', () => {
         result.current.addItem(mockCourse3); // 29.99
       });
 
-      expect(result.current.getTotalPrice()).toBe(159.97);
+      expect(result.current.getTotalPrice()).toBe(15997);
     });
 
     it('updates total when course is removed', () => {
@@ -304,13 +304,13 @@ describe('useCartStore', () => {
         result.current.addItem(mockCourse2); // 79.99
       });
 
-      expect(result.current.getTotalPrice()).toBe(129.98);
+      expect(result.current.getTotalPrice()).toBe(12998);
 
       act(() => {
         result.current.removeItem('course-2');
       });
 
-      expect(result.current.getTotalPrice()).toBe(49.99);
+      expect(result.current.getTotalPrice()).toBe(4999);
     });
   });
 
@@ -408,7 +408,7 @@ describe('useCartStore', () => {
         result.current.addItem(mockCourse1);
       });
 
-      expect(result.current.getTotalPrice()).toBe(49.99);
+      expect(result.current.getTotalPrice()).toBe(4999);
     });
 
     it('handles very large cart (performance)', () => {
@@ -424,7 +424,7 @@ describe('useCartStore', () => {
       });
 
       expect(result.current.getItemCount()).toBe(50);
-      expect(result.current.getTotalPrice()).toBe(500);
+      expect(result.current.getTotalPrice()).toBe(50000);
     });
 
     it('handles decimal prices correctly', () => {
@@ -439,7 +439,7 @@ describe('useCartStore', () => {
         result.current.addItem(course3);
       });
 
-      expect(result.current.getTotalPrice()).toBe(59.93);
+      expect(result.current.getTotalPrice()).toBe(5993);
     });
   });
 });

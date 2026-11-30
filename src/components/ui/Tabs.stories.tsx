@@ -13,6 +13,7 @@ type Story = StoryObj<typeof meta>;
 export const CourseDetails: Story = {
   args: {
     defaultValue: "overview",
+    children: null,
   },
   render: (args) => (
     <Tabs {...args} className="w-full max-w-xl">
@@ -37,6 +38,7 @@ export const CourseDetails: Story = {
 export const WithDisabledTab: Story = {
   args: {
     defaultValue: "available",
+    children: null,
   },
   render: (args) => (
     <Tabs {...args}>
@@ -60,6 +62,7 @@ export const Vertical: Story = {
   args: {
     defaultValue: "profile",
     orientation: "vertical",
+    children: null,
   },
   render: (args) => (
     <Tabs {...args} className="w-full max-w-xl flex-row">

@@ -151,16 +151,23 @@ export function FileUpload({
       }
 
       const video = document.createElement('video');
+      const objectUrl = typeof URL.createObjectURL === 'function'
+        ? URL.createObjectURL(file)
+        : '';
       video.preload = 'metadata';
       video.onloadedmetadata = () => {
-        window.URL.revokeObjectURL(video.src);
+        if (objectUrl && typeof URL.revokeObjectURL === 'function') {
+          URL.revokeObjectURL(objectUrl);
+        }
         resolve(Math.round(video.duration));
       };
       video.onerror = () => {
-        window.URL.revokeObjectURL(video.src);
+        if (objectUrl && typeof URL.revokeObjectURL === 'function') {
+          URL.revokeObjectURL(objectUrl);
+        }
         resolve(undefined);
       };
-      video.src = URL.createObjectURL(file);
+      video.src = objectUrl;
     });
   }, []);
 

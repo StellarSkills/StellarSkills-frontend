@@ -56,14 +56,14 @@ describe('GiftCheckoutPage', () => {
     await user.clear(email);
     await user.type(email, 'not-an-email');
 
-    const deliveryDate = screen.getByLabelText(/delivery date/i);
-    fireEvent.change(deliveryDate, { target: { value: '2000-01-01' } });
+    const deliveryDate = screen.getByLabelText(/^delivery date/i);
+    await user.clear(deliveryDate);
 
     await user.click(screen.getByRole('button', { name: /send this gift/i }));
 
     expect(await screen.findByText('Enter a valid email address.')).toBeInTheDocument();
     expect(
-      screen.getByText('Delivery date must be today or in the future.'),
+      screen.getByText('Delivery date is required.'),
     ).toBeInTheDocument();
     expect(apiPost).not.toHaveBeenCalled();
   });

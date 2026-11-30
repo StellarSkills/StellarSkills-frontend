@@ -231,7 +231,7 @@ export default function CourseEditPage() {
     trigger,
     getValues,
     watch,
-    formState: { errors, dirtyFields },
+    formState: { errors, dirtyFields, isDirty },
   } = useForm<CourseFormValues>({
     resolver: zodResolver(courseFormSchema),
     mode: 'onBlur',
@@ -293,7 +293,7 @@ export default function CourseEditPage() {
     [dirtyFields],
   );
 
-  const hasUnsavedChanges = dirtyTabs.length > 0 || curriculumDirty;
+  const hasUnsavedChanges = isDirty || dirtyTabs.length > 0 || curriculumDirty;
 
   // Warn before the browser navigates away with unsaved work.
   useEffect(() => {

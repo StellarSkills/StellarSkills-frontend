@@ -10,6 +10,7 @@ import { useRestoreFocus } from '@/lib/hooks/use-restore-focus';
 import { promoCodesApi } from '@/lib/api/services';
 import { Button } from '@/components/ui/Button';
 import { formatUsdc } from '@/lib/utils';
+import { centsToDisplay, percentOf, priceInCents } from '@/lib/utils/money';
 import { CheckoutErrorBoundary } from './CheckoutErrorBoundary';
 
 // ── Types ──────────────────────────────────────────────────────────────────
@@ -41,9 +42,9 @@ function ShoppingCartContent({ isOpen = true, onClose }: ShoppingCartProps) {
 
   const discountAmount = appliedPromo
     ? appliedPromo.discountType === 'PERCENTAGE'
-      ? (subtotal * appliedPromo.discountValue) / 100
+      ? percentOf(subtotal, appliedPromo.discountValue)
       // Cap fixed discounts at the subtotal so finalPrice never goes negative
-      : Math.min(appliedPromo.discountValue, subtotal)
+      : Math.min(priceInCents(appliedPromo.discountValue), subtotal)
     : 0;
   const finalPrice = Math.max(0, subtotal - discountAmount);
 
@@ -78,6 +79,11 @@ function ShoppingCartContent({ isOpen = true, onClose }: ShoppingCartProps) {
     setAppliedPromo(null);
     setPromoCode('');
     setPromoError(null);
+  };
+
+  const handleClearCart = () => {
+    clearCart();
+    handleRemovePromo();
   };
 
   if (!isOpen) return null;
@@ -222,7 +228,7 @@ function ShoppingCartContent({ isOpen = true, onClose }: ShoppingCartProps) {
                   ✓ Promo applied: <code className="font-mono font-semibold">{appliedPromo.code}</code>
                 </p>
                 <p className="text-xs text-emerald-700 mt-1">
-                  Saving {formatUsdc(discountAmount)}
+                  Saving {centsToDisplay(discountAmount)}
                 </p>
               </div>
               <button
@@ -239,12 +245,12 @@ function ShoppingCartContent({ isOpen = true, onClose }: ShoppingCartProps) {
           <div className="space-y-2">
             <div className="flex items-center justify-between text-sm">
               <span className="text-ink-600">Subtotal ({itemCount} course{itemCount !== 1 ? 's' : ''})</span>
-              <span className="font-semibold text-ink-900">{formatUsdc(subtotal)}</span>
+              <span className="font-semibold text-ink-900">{centsToDisplay(subtotal)}</span>
             </div>
             {appliedPromo && (
               <div className="flex items-center justify-between text-sm">
                 <span className="text-emerald-700">Discount</span>
-                <span className="font-semibold text-emerald-700">-{formatUsdc(discountAmount)}</span>
+                <span className="font-semibold text-emerald-700">-{centsToDisplay(discountAmount)}</span>
               </div>
             )}
             <div className="flex items-center justify-between text-sm">
@@ -257,7 +263,7 @@ function ShoppingCartContent({ isOpen = true, onClose }: ShoppingCartProps) {
           <div className="pt-2 border-t border-ink-200">
             <div className="flex items-center justify-between mb-3">
               <span className="text-base font-semibold text-ink-900">Total</span>
-              <span className="text-xl font-bold text-hamplard-primary">{formatUsdc(finalPrice)}</span>
+              <span className="text-xl font-bold text-hamplard-primary">{centsToDisplay(finalPrice)}</span>
             </div>
 
             {/* Single checkout button */}
@@ -275,22 +281,8 @@ function ShoppingCartContent({ isOpen = true, onClose }: ShoppingCartProps) {
                 ? <Loader2 className="w-4 h-4 animate-spin" aria-hidden="true" />
                 : 'Proceed to Checkout'}
             </Button>
-            <Link href="/checkout">
-              <Button
-                fullWidth
-                variant="primary"
-                size="lg"
-                onClick={handleCheckout}
-                disabled={isCheckingOut}
-                icon={<ArrowRight className="w-4 h-4" />}
-                iconPosition="right"
-              >
-                {isCheckingOut ? <Loader2 className="w-4 h-4 animate-spin" /> : 'Proceed to Checkout'}
-              </Button>
-            </Link>
-
             <button
-              onClick={clearCart}
+              onClick={handleClearCart}
               className="mt-2 min-h-11 w-full rounded-lg px-4 text-sm font-medium text-red-600 transition-colors hover:bg-red-50 focus:outline-none focus:ring-2 focus:ring-red-500"
             >
               Clear Cart

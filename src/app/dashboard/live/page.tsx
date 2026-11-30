@@ -489,6 +489,14 @@ export default function LiveSessionsPage() {
               {filteredRecordings.map((recording) => (
                 <div
                   key={recording.id}
+                  role="button"
+                  tabIndex={0}
+                  onKeyDown={(event) => {
+                    if (event.key === 'Enter' || event.key === ' ') {
+                      event.preventDefault();
+                      setSelectedRecording(recording);
+                    }
+                  }}
                   className="flex flex-col justify-between overflow-hidden rounded-3xl bg-white border border-ink-200/80 shadow-sm hover:shadow-md transition-shadow group cursor-pointer"
                   onClick={() => setSelectedRecording(recording)}
                 >
@@ -564,11 +572,18 @@ export default function LiveSessionsPage() {
         {selectedRecording && (
           <div
             className="fixed inset-0 z-50 flex items-center justify-center bg-ink-950/80 p-4 backdrop-blur-sm animate-fadeIn"
-            onClick={() => setSelectedRecording(null)}
           >
+            <button
+              type="button"
+              className="absolute inset-0"
+              onClick={() => setSelectedRecording(null)}
+              aria-label="Close recording"
+            />
             <div
-              className="relative w-full max-w-4xl overflow-hidden rounded-3xl bg-white shadow-2xl"
-              onClick={(e) => e.stopPropagation()}
+              role="dialog"
+              aria-modal="true"
+              aria-label={`Recording: ${selectedRecording.title}`}
+              className="relative z-10 w-full max-w-4xl overflow-hidden rounded-3xl bg-white shadow-2xl"
             >
               {/* Modal Header */}
               <div className="flex items-center justify-between border-b border-ink-100 px-6 py-4">
@@ -601,13 +616,16 @@ export default function LiveSessionsPage() {
                     allowFullScreen
                   />
                 ) : (
-                  <video
-                    src={selectedRecording.videoUrl}
-                    controls
-                    autoPlay
-                    className="h-full w-full"
-                    poster={selectedRecording.thumbnailUrl || undefined}
-                  />
+                  <>
+                    {/* eslint-disable-next-line jsx-a11y/media-has-caption -- Recording data does not include a captions URL. */}
+                    <video
+                      src={selectedRecording.videoUrl}
+                      controls
+                      autoPlay
+                      className="h-full w-full"
+                      poster={selectedRecording.thumbnailUrl || undefined}
+                    />
+                  </>
                 )}
               </div>
 

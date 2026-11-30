@@ -215,11 +215,9 @@ export default function ProgressList({ enrollments }: { enrollments: Enrollment[
           role="dialog"
           aria-modal="true"
           aria-labelledby="share-progress-modal-title"
-          onClick={() => setShareItem(null)}
         >
           <div
             className="card bg-white max-w-lg w-full p-6 relative shadow-2xl animate-scaleIn max-h-[90vh] overflow-y-auto"
-            onClick={(e) => e.stopPropagation()}
           >
             {/* Close Button */}
             <button

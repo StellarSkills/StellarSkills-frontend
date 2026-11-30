@@ -442,9 +442,11 @@ export function LearnSidebar({
 
         {/* Overlay */}
         {drawerOpen && (
-          <div
+          <button
+            type="button"
             className="fixed inset-0 z-50 bg-black/50 backdrop-blur-sm transition-opacity"
             onClick={() => setDrawerOpen(false)}
+            aria-label="Close curriculum"
           />
         )}
 

@@ -72,6 +72,8 @@ function DialogStory(args: Story["args"]) {
 export const Open: Story = {
   args: {
     open: true,
+    onClose: () => undefined,
+    children: null,
   },
   render: DialogStory,
 };
@@ -81,6 +83,8 @@ export const WithoutCloseButton: Story = {
     open: true,
     disableEscape: true,
     disableBackdropClick: true,
+    onClose: () => undefined,
+    children: null,
   },
   render: (args) => (
     <Dialog {...args} onClose={() => undefined}>

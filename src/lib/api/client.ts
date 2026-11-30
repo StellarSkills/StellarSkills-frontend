@@ -37,7 +37,7 @@ const RETRYABLE_METHODS = new Set(['GET', 'HEAD', 'OPTIONS']);
  * Only retries idempotent methods (GET, HEAD, OPTIONS) on network timeouts.
  * For POST/PATCH/DELETE, only retries if Idempotency-Key header is present.
  */
-function isRetryable(err: AxiosError): boolean {
+export function isRetryable(err: AxiosError): boolean {
   const config = err.config as (typeof err.config & { _retryCount?: number }) | undefined;
   const method = (config?.method ?? 'GET').toUpperCase();
 

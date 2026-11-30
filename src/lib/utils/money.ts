@@ -27,7 +27,7 @@ export function centsToDisplay(cents: number): string {
  * Avoids floating-point errors by working in cents.
  */
 export function calculateTotal(...prices: (number | string)[]): number {
-  return prices.reduce((sum, price) => sum + priceInCents(price), 0);
+  return prices.reduce<number>((sum, price) => sum + priceInCents(price), 0);
 }
 
 /**

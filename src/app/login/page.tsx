@@ -110,14 +110,6 @@ function LoginForm() {
               }`}
               {...register('email')}
             />
-            {errors.email && (
-              <p id="email-error" className="mt-1 text-xs text-red-600">
-                {errors.email.message}
-              </p>
-            )}
-          </div>
-              {...register('email')}
-            />
           </FormField>
 
           <FormField id="password" label="Password" error={errors.password?.message}>
@@ -133,7 +125,6 @@ function LoginForm() {
                     ? 'border-red-400 bg-red-50/40'
                     : 'border-[#D3D0F2] focus:border-[#7F77DD]'
                 }`}
-                className="pr-11"
                 {...register('password')}
               />
               <button
@@ -145,12 +136,6 @@ function LoginForm() {
                 {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
               </button>
             </div>
-            {errors.password && (
-              <p id="password-error" className="mt-1 text-xs text-red-600">
-                {errors.password.message}
-              </p>
-            )}
-          </div>
           </FormField>
 
           <div className="flex items-center justify-between gap-3">

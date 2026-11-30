@@ -30,7 +30,8 @@ describe('next/image migration', () => {
   it('imports next/image wherever Image is rendered', () => {
     const missingImports = components.filter((file) => {
       const source = readFileSync(file, 'utf8');
-      return /<Image\b/.test(source) && !/import Image from ['"]next\/image['"]/.test(source);
+      return /<Image\b/.test(source) &&
+        !/import\s+Image(?:\s*,\s*\{[^}]*\})?\s+from\s*['"]next\/image['"]/.test(source);
     });
 
     expect(missingImports.map((file) => path.relative(root, file))).toEqual([]);

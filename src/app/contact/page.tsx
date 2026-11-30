@@ -2,7 +2,7 @@
 
 import { useState } from 'react';
 import Link from 'next/link';
-import { Mail, Clock, CheckCircle2 } from 'lucide-react';
+import { AlertCircle, Mail, Clock, CheckCircle2 } from 'lucide-react';
 import { TopBar } from '@/components/layout/TopBar';
 import { useToastContext } from '@/components/ui/ToastProvider';
 import { FormField, Input, Select, Textarea } from '@/components/ui/form';
@@ -154,8 +154,6 @@ export default function ContactPage() {
                       {errors.name}
                     </p>
                   )}
-                </div>
-                  />
                 </FormField>
 
                 {/* Email Field */}
@@ -176,8 +174,6 @@ export default function ContactPage() {
                       {errors.email}
                     </p>
                   )}
-                </div>
-                  />
                 </FormField>
 
                 {/* Subject Field */}
@@ -195,15 +191,13 @@ export default function ContactPage() {
                         {subject}
                       </option>
                     ))}
-                  </select>
+                  </Select>
                   {errors.subject && (
                     <p id="subject-error" className="mt-1 flex items-center gap-1 text-xs text-red-600">
                       <AlertCircle className="h-3 w-3" aria-hidden="true" />
                       {errors.subject}
                     </p>
                   )}
-                </div>
-                  </Select>
                 </FormField>
 
                 {/* Message Field */}
@@ -223,8 +217,6 @@ export default function ContactPage() {
                       {errors.message}
                     </p>
                   )}
-                </div>
-                  />
                 </FormField>
 
                 {/* Submit Button */}

@@ -125,6 +125,7 @@ export default function NotificationSettingsPage() {
                           <label className="flex cursor-pointer items-center justify-center">
                             <input
                               type="checkbox"
+                              aria-label={`${type.replace('_', ' ')} ${channel}`}
                               checked={preferences[type][channel]}
                               onChange={() => updatePreference(type, channel)}
                               className="h-4 w-4 rounded border-ink-200 text-saffron-500 focus:ring-saffron-400"

@@ -78,7 +78,7 @@ export function ConversationList({
       </div>
 
       {/* Conversations Scroll Area */}
-      <div className="flex-1 overflow-y-auto divide-y divide-ink-50" role="list">
+      <div className="flex-1 overflow-y-auto divide-y divide-ink-50">
         {filtered.length === 0 ? (
           <div className="p-8 text-center text-ink-400 text-xs">
             <User className="w-8 h-8 text-ink-300 mx-auto mb-2" />
@@ -94,8 +94,7 @@ export function ConversationList({
                 key={conv.id}
                 type="button"
                 onClick={() => onSelect(conv.id)}
-                role="listitem"
-                aria-selected={isSelected}
+                aria-pressed={isSelected}
                 className={`w-full p-3 sm:p-4 text-left flex items-start gap-3 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-hamplard-primary ${
                   isSelected
                     ? 'bg-saffron-50/70'

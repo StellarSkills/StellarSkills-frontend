@@ -36,21 +36,21 @@ const badge: Achievement = {
 describe('automated accessibility checks (vitest-axe)', () => {
   it('Button has no axe violations', async () => {
     const { container } = render(<Button>Save changes</Button>);
-    expect(await axe(container, axeOptions)).toHaveNoViolations();
+    expect((await axe(container, axeOptions)).violations).toHaveLength(0);
   });
 
   it('StepProgress has no axe violations', async () => {
     const { container } = render(<StepProgress currentStep={2} />);
-    expect(await axe(container, axeOptions)).toHaveNoViolations();
+    expect((await axe(container, axeOptions)).violations).toHaveLength(0);
   });
 
   it('QuizComponent has no axe violations', async () => {
     const { container } = render(<QuizComponent questions={[question]} />);
-    expect(await axe(container, axeOptions)).toHaveNoViolations();
+    expect((await axe(container, axeOptions)).violations).toHaveLength(0);
   });
 
   it('BadgeCard has no axe violations', async () => {
     const { container } = render(<BadgeCard badge={badge} />);
-    expect(await axe(container, axeOptions)).toHaveNoViolations();
+    expect((await axe(container, axeOptions)).violations).toHaveLength(0);
   });
 });

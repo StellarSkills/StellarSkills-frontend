@@ -51,7 +51,7 @@ describe('DatePicker', () => {
     const dialog = screen.getByRole('dialog', { name: 'Choose date' });
     expect(dialog).toBeInTheDocument();
 
-    const dayButton = within(dialog).getByRole('gridcell', { name: /November 15, 2026/i });
+    const dayButton = within(dialog).getByRole('button', { name: /November 15, 2026/i });
     await user.click(dayButton);
 
     expect(onChange).toHaveBeenCalledWith('2026-11-15');
@@ -65,16 +65,16 @@ describe('DatePicker', () => {
 
     await user.click(screen.getByRole('button', { name: 'Open calendar' }));
     const dialog = screen.getByRole('dialog', { name: 'Choose date' });
-    const focused = within(dialog).getByRole('gridcell', { name: /November 15, 2026/i });
+    const focused = within(dialog).getByRole('button', { name: /November 15, 2026/i });
     focused.focus();
     expect(focused).toHaveFocus();
 
     fireEvent.keyDown(focused, { key: 'ArrowRight' });
-    const next = within(dialog).getByRole('gridcell', { name: /November 16, 2026/i });
+    const next = within(dialog).getByRole('button', { name: /November 16, 2026/i });
     expect(next).toHaveFocus();
 
     fireEvent.keyDown(next, { key: 'ArrowDown' });
-    const weekLater = within(dialog).getByRole('gridcell', { name: /November 23, 2026/i });
+    const weekLater = within(dialog).getByRole('button', { name: /November 23, 2026/i });
     expect(weekLater).toHaveFocus();
 
     fireEvent.keyDown(weekLater, { key: 'Enter' });
@@ -97,9 +97,9 @@ describe('DatePicker', () => {
     await user.click(screen.getByRole('button', { name: 'Open calendar' }));
     const dialog = screen.getByRole('dialog', { name: 'Choose date' });
 
-    expect(within(dialog).getByRole('gridcell', { name: /November 9, 2026/i })).toBeDisabled();
-    expect(within(dialog).getByRole('gridcell', { name: /November 21, 2026/i })).toBeDisabled();
-    expect(within(dialog).getByRole('gridcell', { name: /November 15, 2026/i })).not.toBeDisabled();
+    expect(within(dialog).getByRole('button', { name: /November 9, 2026/i })).toBeDisabled();
+    expect(within(dialog).getByRole('button', { name: /November 21, 2026/i })).toBeDisabled();
+    expect(within(dialog).getByRole('button', { name: /November 15, 2026/i })).not.toBeDisabled();
   });
 
   it('closes on Escape and returns focus to input', async () => {
@@ -108,7 +108,7 @@ describe('DatePicker', () => {
 
     await user.click(screen.getByRole('button', { name: 'Open calendar' }));
     const dialog = screen.getByRole('dialog', { name: 'Choose date' });
-    const focused = within(dialog).getByRole('gridcell', { name: /November 15, 2026/i });
+    const focused = within(dialog).getByRole('button', { name: /November 15, 2026/i });
     focused.focus();
 
     fireEvent.keyDown(focused, { key: 'Escape' });

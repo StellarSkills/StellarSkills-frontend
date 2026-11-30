@@ -4,7 +4,7 @@ import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { ShoppingBag, Download, RefreshCw } from 'lucide-react';
 
-interface Order {
+interface PurchaseOrder {
   id: string;
   date: string;
   courses: string[];
@@ -13,7 +13,7 @@ interface Order {
   status: 'COMPLETED' | 'PENDING' | 'REFUNDED' | 'FAILED';
 }
 
-const MOCK_ORDERS: Order[] = [
+const MOCK_ORDERS: PurchaseOrder[] = [
   {
     id: 'ord_001',
     date: '2024-12-01T10:00:00Z',
@@ -40,7 +40,7 @@ const MOCK_ORDERS: Order[] = [
   },
 ];
 
-const statusClass: Record<Order['status'], string> = {
+const statusClass: Record<PurchaseOrder['status'], string> = {
   COMPLETED: 'bg-green-100 text-green-700',
   PENDING: 'bg-yellow-100 text-yellow-700',
   REFUNDED: 'bg-gray-100 text-gray-700',
@@ -60,7 +60,7 @@ function formatAmount(cents: number) {
 }
 
 export default function OrdersPage() {
-  const [orders, setOrders] = useState<Order[]>([]);
+  const [orders, setOrders] = useState<PurchaseOrder[]>([]);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {

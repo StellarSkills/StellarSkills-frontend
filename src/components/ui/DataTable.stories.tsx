@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react";
 import { useState } from "react";
-import { DataTable, type Column } from "./DataTable";
+import { DataTable, type Column, type DataTableProps } from "./DataTable";
 
 type Student = {
   id: number;
@@ -21,11 +21,15 @@ const columns: Column<Student>[] = [
   { key: "progress", label: "Progress", sortable: true },
 ];
 
+function StudentDataTable(props: DataTableProps<Student>) {
+  return <DataTable {...props} />;
+}
+
 const meta = {
   title: "UI/DataTable",
-  component: DataTable,
+  component: StudentDataTable,
   tags: ["autodocs"],
-} satisfies Meta<typeof DataTable>;
+} satisfies Meta<typeof StudentDataTable>;
 
 export default meta;
 type Story = StoryObj<typeof meta>;

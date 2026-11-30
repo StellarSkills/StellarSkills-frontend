@@ -120,8 +120,8 @@ describe('money utilities', () => {
 
     it('handles fractional percentages', () => {
       const amount = priceInCents(1000);
-      const percent = percentOf(amount, 0.5); // 0.5%
-      expect(percent).toBe(5000); // $50 in cents
+      const percent = percentOf(amount, 0.5); // 0.5% of $1,000
+      expect(percent).toBe(500); // $5 in cents
     });
 
     it('handles zero', () => {
