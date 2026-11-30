@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import { TopBar } from "@/components/layout/TopBar";
 import { HeroSection } from "@/components/layout/HeroSection";
 import { PricingPlansSection } from "@/components/pricing/PricingPlansSection";
@@ -9,7 +10,7 @@ import type { Testimonial } from "@/components/home";
 const DEFAULT_OG_IMAGE = "/hamplard-og.svg";
 
 export const metadata: Metadata = buildMetadata({
-  title: "Hamplard",
+  title: "StellarSkills",
   description:
     "Learn practical skills — tailoring, makeup, baking, photography and more. Africa's online vocational skills platform.",
   path: "/",
@@ -89,10 +90,12 @@ export default function HomePage() {
       </section>
 
       <section className="mx-auto max-w-[1280px] px-6 py-16 xl:px-10">
-        <PricingPlansSection
-          heading="Plans that support every stage of your learning journey"
-          intro="Students can start with the Free plan and upgrade when they want deeper tools, while instructors can unlock analytics and better learner engagement with Pro."
-        />
+        <Suspense fallback={<div className="h-96 animate-pulse rounded-[32px] bg-slate-100" />}>
+          <PricingPlansSection
+            heading="Plans that support every stage of your learning journey"
+            intro="Students can start with the Free plan and upgrade when they want deeper tools, while instructors can unlock analytics and better learner engagement with Pro."
+          />
+        </Suspense>
       </section>
     </div>
   );

@@ -6,6 +6,7 @@ import React, {
   useEffect,
   useId,
   useMemo,
+  useImperativeHandle,
   useRef,
   useState,
 } from 'react';
@@ -122,15 +123,7 @@ export const DatePicker = forwardRef<HTMLInputElement, DatePickerProps>(function
   const inputRef = useRef<HTMLInputElement>(null);
   const gridRef = useRef<HTMLTableElement>(null);
 
-  // Merge forwarded ref
-  const setInputRef = useCallback(
-    (node: HTMLInputElement | null) => {
-      inputRef.current = node;
-      if (typeof ref === 'function') ref(node);
-      else if (ref) (ref as React.MutableRefObject<HTMLInputElement | null>).current = node;
-    },
-    [ref],
-  );
+  useImperativeHandle(ref, () => inputRef.current!, []);
 
   // Sync input text when external value changes
   useEffect(() => {
@@ -143,15 +136,15 @@ export const DatePicker = forwardRef<HTMLInputElement, DatePickerProps>(function
       const focus = getInitialFocusDate(selectedDate, minDate, maxDate);
       setFocusedDate(focus);
       setViewMonth(startOfMonth(focus));
-      // Focus the active cell after render
-      requestAnimationFrame(() => {
-        const active = gridRef.current?.querySelector<HTMLButtonElement>(
-          '[data-focused="true"]',
-        );
-        active?.focus();
-      });
     }
   }, [open, selectedDate, minDate, maxDate]);
+
+  useEffect(() => {
+    if (!open) return;
+    gridRef.current
+      ?.querySelector<HTMLButtonElement>('[data-focused="true"]')
+      ?.focus();
+  }, [open, focusedDate, viewMonth]);
 
   // Close on outside click
   useEffect(() => {
@@ -242,9 +235,6 @@ export const DatePicker = forwardRef<HTMLInputElement, DatePickerProps>(function
       const clamped = clampToBounds(next, minDate, maxDate);
       setFocusedDate(clamped);
       setViewMonth(startOfMonth(clamped));
-      requestAnimationFrame(() => {
-        gridRef.current?.querySelector<HTMLButtonElement>('[data-focused="true"]')?.focus();
-      });
     },
     [minDate, maxDate],
   );
@@ -329,7 +319,7 @@ export const DatePicker = forwardRef<HTMLInputElement, DatePickerProps>(function
     <div ref={containerRef} className="relative">
       <div className="relative">
         <input
-          ref={setInputRef}
+          ref={inputRef}
           id={inputId}
           name={name}
           type="text"
@@ -344,7 +334,6 @@ export const DatePicker = forwardRef<HTMLInputElement, DatePickerProps>(function
           aria-invalid={ariaInvalid}
           aria-describedby={ariaDescribedBy}
           aria-haspopup="dialog"
-          aria-expanded={open}
           aria-controls={open ? dialogId : undefined}
           className={cn('input pr-10', className)}
         />
@@ -427,11 +416,10 @@ export const DatePicker = forwardRef<HTMLInputElement, DatePickerProps>(function
                     const isDisabled = isDateDisabled(day, minDate, maxDate);
                     const today = isSameDay(day, new Date());
                     return (
-                      <td key={day.toISOString()} role="presentation" className="p-0.5">
+                      <td key={day.toISOString()} role="gridcell" aria-selected={selected} className="p-0.5">
                         <button
                           type="button"
-                          role="gridcell"
-                          aria-selected={selected}
+                          aria-label={format(day, 'MMMM d, yyyy')}
                           aria-disabled={isDisabled || undefined}
                           aria-current={today ? 'date' : undefined}
                           tabIndex={focused ? 0 : -1}

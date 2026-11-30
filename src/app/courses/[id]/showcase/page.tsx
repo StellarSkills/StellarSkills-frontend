@@ -16,13 +16,13 @@ export async function generateMetadata({ params }: Props) {
   try {
     const course = await coursesApi.get(params.id);
     return {
-      title: `Student Showcase - ${course.title} | Hamplard`,
-      description: `Explore student projects and finished work from ${course.title} on Hamplard.`,
+      title: `Student Showcase - ${course.title} | StellarSkills`,
+      description: `Explore student projects and finished work from ${course.title} on StellarSkills.`,
     };
   } catch {
     return {
-      title: 'Student Project Showcase | Hamplard',
-      description: 'Explore student projects and finished work on Hamplard.',
+      title: 'Student Project Showcase | StellarSkills',
+      description: 'Explore student projects and finished work on StellarSkills.',
     };
   }
 }

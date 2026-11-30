@@ -136,7 +136,7 @@ function CartPageContent() {
                             {item.course.title}
                           </h3>
                           <p className="text-sm text-ink-500 mb-2">
-                            by {item.course.instructor?.name || 'Hamplard Instructor'}
+                            by {item.course.instructor?.name || 'StellarSkills Instructor'}
                           </p>
                           <div className="flex items-center gap-4">
                             <button

@@ -10,9 +10,9 @@ const DEFAULT_OG_IMAGE = '/hamplard-og.svg';
 interface Props { params: { id: string } }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
-  const defaultTitle = 'Hamplard Certificate';
+  const defaultTitle = 'StellarSkills Certificate';
   const defaultDescription =
-    'Verify Hamplard certificate ownership and completion details for students and courses.';
+    'Verify StellarSkills certificate ownership and completion details for students and courses.';
 
   try {
     const result = await certificatesApi.verify(params.id);
@@ -20,9 +20,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     const studentName =
       cert?.student?.name ||
       (cert?.student?.stellarAddress ? shortAddress(cert.student.stellarAddress, 6) : 'Learner');
-    const courseTitle = cert?.courseTitle ?? cert?.course?.title ?? 'Hamplard course';
-    const title = `${studentName} • ${courseTitle} | Hamplard Certificate`;
-    const description = `${studentName} completed ${courseTitle} on Hamplard. Verify certificate ${params.id}.`;
+    const courseTitle = cert?.courseTitle ?? cert?.course?.title ?? 'StellarSkills course';
+    const title = `${studentName} • ${courseTitle} | StellarSkills Certificate`;
+    const description = `${studentName} completed ${courseTitle} on StellarSkills. Verify certificate ${params.id}.`;
 
     return {
       title,
@@ -31,7 +31,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
         title,
         description,
         url: `https://hamplard.app/certificates/${params.id}`,
-        siteName: 'Hamplard',
+        siteName: 'StellarSkills',
         type: 'article',
         images: [{ url: DEFAULT_OG_IMAGE, alt: title }],
       },
@@ -50,9 +50,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
         title: defaultTitle,
         description: defaultDescription,
         url: `https://hamplard.app/certificates/${params.id}`,
-        siteName: 'Hamplard',
+        siteName: 'StellarSkills',
         type: 'article',
-        images: [{ url: DEFAULT_OG_IMAGE, alt: 'Hamplard Certificate' }],
+        images: [{ url: DEFAULT_OG_IMAGE, alt: 'StellarSkills Certificate' }],
       },
       twitter: {
         card: 'summary_large_image',
@@ -84,7 +84,7 @@ export default async function CertificateVerifyPage({ params }: Props) {
         {/* Header */}
         <div className="text-center mb-8">
           <Link href="/" className="font-display text-xl font-semibold text-ink-900">
-            Hamplard
+            StellarSkills
           </Link>
           <p className="text-sm text-ink-400 mt-1">Certificate Verification</p>
         </div>
@@ -140,7 +140,7 @@ export default async function CertificateVerifyPage({ params }: Props) {
                   {cert.courseTitle}
                 </h1>
                 <p className="text-sm text-ink-500 mt-1">
-                  taught by {cert.course?.instructor?.name ?? 'Hamplard Instructor'}
+                  taught by {cert.course?.instructor?.name ?? 'StellarSkills Instructor'}
                 </p>
               </div>
 

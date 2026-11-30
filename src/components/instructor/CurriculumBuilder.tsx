@@ -817,14 +817,14 @@ export function CurriculumBuilder({
   };
 
   const handleAddLesson = async (moduleId: string, type: LessonType) => {
-    const module = modules.find((item) => item.id === moduleId);
-    if (!module) return;
+    const targetModule = modules.find((item) => item.id === moduleId);
+    if (!targetModule) return;
 
     try {
       const created = await curriculumApi.createLesson(courseId, moduleId, {
         title: `New ${LESSON_TYPE_META[type].label} lesson`,
         type,
-        position: module.lessons.length,
+        position: targetModule.lessons.length,
       });
       updateModules((current) =>
         current.map((item) =>
@@ -833,7 +833,7 @@ export function CurriculumBuilder({
             : item,
         ),
       );
-      setStatusMessage(`Lesson added to ${module.title}`);
+      setStatusMessage(`Lesson added to ${targetModule.title}`);
     } catch {
       toast.error({
         title: 'Could not add lesson',
@@ -853,13 +853,13 @@ export function CurriculumBuilder({
   };
 
   const handleDeleteModule = async (moduleId: string) => {
-    const module = modules.find((item) => item.id === moduleId);
+    const targetModule = modules.find((item) => item.id === moduleId);
     await curriculumApi.deleteModule(courseId, moduleId);
     updateModules((current) => current.filter((item) => item.id !== moduleId));
-    setStatusMessage(`Module “${module?.title ?? ''}” deleted`);
+    setStatusMessage(`Module “${targetModule?.title ?? ''}” deleted`);
     toast.success({
       title: 'Module deleted',
-      description: module?.title,
+      description: targetModule?.title,
     });
   };
 
@@ -906,8 +906,8 @@ export function CurriculumBuilder({
 
   const activeDragLabel = useMemo(() => {
     if (!activeDragId) return null;
-    const module = modules.find((item) => item.id === activeDragId);
-    if (module) return module.title;
+    const targetModule = modules.find((item) => item.id === activeDragId);
+    if (targetModule) return targetModule.title;
     for (const item of modules) {
       const lesson = item.lessons.find((entry) => entry.id === activeDragId);
       if (lesson) return lesson.title;

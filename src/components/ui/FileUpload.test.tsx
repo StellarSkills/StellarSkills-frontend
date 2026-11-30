@@ -344,7 +344,7 @@ describe('FileUpload', () => {
       render(<FileUpload uploadUrl={uploadUrl} />);
       dropFiles([makeFile('clip.mp4', 10, 'video/mp4')]);
 
-      await waitFor(() => expect(screen.getByText('2:00')).toBeInTheDocument());
+      await waitFor(() => expect(screen.getByText(/2:00/)).toBeInTheDocument());
     });
   });
 });

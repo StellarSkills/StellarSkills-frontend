@@ -115,7 +115,7 @@ export function TestimonialsCarousel({
   testimonials,
   autoAdvanceInterval = 5000,
   heading = 'What Our Students Say',
-  subtitle = 'Real stories from learners who transformed their skills on Hamplard',
+  subtitle = 'Real stories from learners who transformed their skills on StellarSkills',
 }: TestimonialsCarouselProps) {
   const [activeIndex, setActiveIndex] = useState(0);
   const [isHovered, setIsHovered] = useState(false);

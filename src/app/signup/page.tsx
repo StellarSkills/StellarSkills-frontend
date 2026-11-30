@@ -103,11 +103,11 @@ export default function SignupPage() {
         <section className="order-2 flex items-center justify-center p-6 sm:p-10 lg:order-1">
           <div className="w-full max-w-md">
             <Link href="/" className="mb-8 inline-block font-display text-3xl font-bold text-[#26215C]">
-              Hamplard
+              StellarSkills
             </Link>
             <h1 className="mb-2 text-3xl font-bold text-[#26215C]">Create your account</h1>
             <p className="mb-6 text-sm text-[#554F99]">
-              Join Hamplard and start learning practical, career-ready skills.
+              Join StellarSkills and start learning practical, career-ready skills.
             </p>
 
             <form className="space-y-4" onSubmit={onSubmit} noValidate>
@@ -121,7 +121,7 @@ export default function SignupPage() {
                     Please fix the highlighted fields and try again.
                   </p>
                   <ul className="mt-1 list-disc space-y-0.5 pl-4">
-                    {FIELD_ORDER.filter(({ name }) => errors[name]).map(({ name }) => (
+                    {FIELD_ORDER.filter(({ name }) => errors[name]).map(({ name, label }) => (
                       <li key={name}>
                         <a
                           href={`#${name}`}
@@ -131,7 +131,7 @@ export default function SignupPage() {
                           }}
                           className="underline hover:text-red-800"
                         >
-                          {errors[name]}
+                          Fix {label}
                         </a>
                       </li>
                     ))}
@@ -139,12 +139,6 @@ export default function SignupPage() {
                 </div>
               )}
 
-              <div>
-                <label className="mb-1.5 block text-sm font-medium text-[#26215C]" htmlFor="name">
-                  Full name
-                </label>
-                <input
-                  id="name"
               <FormField id="name" label="Full name" error={errors.name}>
                 <Input
                   type="text"
@@ -154,13 +148,6 @@ export default function SignupPage() {
                   placeholder="Your full name"
                   aria-invalid={!!errors.name}
                   aria-describedby={errors.name ? 'name-error' : undefined}
-                />
-                {errors.name && (
-                  <p id="name-error" className="mt-1 text-xs text-red-600">
-                    {errors.name}
-                  </p>
-                )}
-              </div>
                 />
               </FormField>
 
@@ -174,13 +161,6 @@ export default function SignupPage() {
                   aria-invalid={!!errors.email}
                   aria-describedby={errors.email ? 'email-error' : undefined}
                 />
-                {errors.email && (
-                  <p id="email-error" className="mt-1 text-xs text-red-600">
-                    {errors.email}
-                  </p>
-                )}
-              </div>
-                />
               </FormField>
 
               <FormField id="password" label="Password" error={errors.password}>
@@ -192,13 +172,6 @@ export default function SignupPage() {
                   placeholder="Create a password"
                   aria-invalid={!!errors.password}
                   aria-describedby={errors.password ? 'password-error' : undefined}
-                />
-                {errors.password && (
-                  <p id="password-error" className="mt-1 text-xs text-red-600">
-                    {errors.password}
-                  </p>
-                )}
-              </div>
                 />
               </FormField>
 
@@ -212,20 +185,11 @@ export default function SignupPage() {
                   aria-invalid={!!errors.confirmPassword}
                   aria-describedby={errors.confirmPassword ? 'confirmPassword-error' : undefined}
                 />
-                {errors.confirmPassword && (
-                  <p id="confirmPassword-error" className="mt-1 text-xs text-red-600">
-                    {errors.confirmPassword}
-                  </p>
-                )}
-              </div>
-                />
               </FormField>
-
               <label className="inline-flex items-start gap-2 text-sm text-[#26215C]">
                 <input
                   id="acceptTerms"
                   type="checkbox"
-                  aria-invalid={!!errors.acceptTerms}
                   aria-invalid={errors.acceptTerms ? true : undefined}
                   aria-describedby={errors.acceptTerms ? 'acceptTerms-error' : undefined}
                   checked={values.acceptTerms}
@@ -240,11 +204,6 @@ export default function SignupPage() {
                   .
                 </span>
               </label>
-              {errors.acceptTerms && (
-                <p id="acceptTerms-error" className="text-xs text-red-600">
-                  {errors.acceptTerms}
-                </p>
-              )}
               <FieldError id="acceptTerms-error" className="mt-0">
                 {errors.acceptTerms}
               </FieldError>

@@ -41,7 +41,7 @@ const PAGES: CommandItem[] = [
   { id: 'page:notifications', kind: 'page', title: 'Notifications', href: '/notifications' },
   { id: 'page:settings', kind: 'page', title: 'Settings', href: '/dashboard/settings' },
   { id: 'page:cart', kind: 'page', title: 'Cart', href: '/cart' },
-  { id: 'page:teach', kind: 'page', title: 'Teach on Hamplard', href: '/teach' },
+  { id: 'page:teach', kind: 'page', title: 'Teach on StellarSkills', href: '/teach' },
   { id: 'page:help', kind: 'page', title: 'Help center', href: '/help' },
   { id: 'page:contact', kind: 'page', title: 'Contact us', href: '/contact' },
 ];
@@ -316,17 +316,18 @@ export function CommandPalette() {
   let runningIndex = -1;
 
   return createPortal(
-    <div
-      className="fixed inset-0 z-[100] flex items-start justify-center bg-ink-900/40 px-4 pt-[12vh] backdrop-blur-sm"
-      onMouseDown={(event) => {
-        if (event.target === event.currentTarget) close();
-      }}
-    >
+    <div className="fixed inset-0 z-[100] flex items-start justify-center bg-ink-900/40 px-4 pt-[12vh] backdrop-blur-sm">
+      <button
+        type="button"
+        className="absolute inset-0"
+        onClick={close}
+        aria-label="Close command palette"
+      />
       <div
         role="dialog"
         aria-modal="true"
         aria-label="Command palette"
-        className="w-full max-w-xl overflow-hidden rounded-2xl border border-ink-100 bg-white shadow-2xl"
+        className="relative z-10 w-full max-w-xl overflow-hidden rounded-2xl border border-ink-100 bg-white shadow-2xl"
       >
         <div className="flex items-center gap-3 border-b border-ink-100 px-4">
           <Search className="h-4 w-4 shrink-0 text-ink-400" aria-hidden="true" />

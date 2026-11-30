@@ -126,8 +126,8 @@ describe('ShoppingCart Integration Tests', () => {
       
       expect(screen.getByText('Advanced Tailoring Techniques')).toBeInTheDocument();
       expect(screen.getByText('by Jane Doe')).toBeInTheDocument();
-      expect(screen.getByText('TAILORING')).toBeInTheDocument();
-      expect(screen.getByText('$49.99')).toBeInTheDocument();
+      expect(screen.getByText(/^Tailoring$/i)).toBeInTheDocument();
+      expect(screen.getAllByText('$49.99')).toHaveLength(3);
     });
 
     it('updates cart count badge when item is added', () => {
@@ -348,10 +348,9 @@ describe('ShoppingCart Integration Tests', () => {
       useCartStore.getState().addItem(mockCourse1);
       rerender(<ShoppingCart />);
       
-      const applyButton = screen.getByRole('button', { name: /apply/i });
-      await user.click(applyButton);
-      
-      expect(screen.getByText(/enter a promo code/i)).toBeInTheDocument();
+      const applyButton = screen.getByRole('button', { name: /apply promo code/i });
+      expect(applyButton).toBeDisabled();
+      expect(screen.queryByText(/enter a promo code/i)).not.toBeInTheDocument();
     });
 
     it('allows removing applied promo code', async () => {
@@ -513,21 +512,21 @@ describe('ShoppingCart Integration Tests', () => {
       useCartStore.getState().addItem(mockCourse1);
       rerender(<ShoppingCart />);
       
-      const checkoutLink = screen.getByRole('link', { name: /proceed to checkout/i });
-      expect(checkoutLink).toHaveAttribute('href', '/checkout');
+      await user.click(screen.getByRole('button', { name: /proceed to checkout/i }));
+      expect(mockPush).toHaveBeenCalledWith('/checkout');
     });
 
     it('shows checkout button only when cart has items', () => {
       const { rerender } = render(<ShoppingCart />);
       
       // Empty cart
-      expect(screen.queryByRole('link', { name: /proceed to checkout/i })).not.toBeInTheDocument();
+      expect(screen.queryByRole('button', { name: /proceed to checkout/i })).not.toBeInTheDocument();
       
       // Add item
       useCartStore.getState().addItem(mockCourse1);
       rerender(<ShoppingCart />);
       
-      expect(screen.getByRole('link', { name: /proceed to checkout/i })).toBeInTheDocument();
+      expect(screen.getByRole('button', { name: /proceed to checkout/i })).toBeInTheDocument();
     });
   });
 
@@ -670,7 +669,7 @@ describe('ShoppingCart Integration Tests', () => {
       rerender(<ShoppingCart />);
       
       // Should show fallback name
-      expect(screen.getByText('by Hamplard Instructor')).toBeInTheDocument();
+      expect(screen.getByText('by StellarSkills Instructor')).toBeInTheDocument();
     });
 
     it('handles API errors gracefully', async () => {

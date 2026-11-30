@@ -161,7 +161,6 @@ export function BadgeCard({ badge, onSelect, className = '' }: BadgeCardProps) {
         >
           <div
             className="card bg-white max-w-md w-full p-6 relative overflow-hidden shadow-2xl animate-scaleIn"
-            onClick={(e) => e.stopPropagation()}
           >
             {/* Close Button */}
             <button
@@ -230,7 +229,7 @@ export function BadgeCard({ badge, onSelect, className = '' }: BadgeCardProps) {
                   Share your achievement
                 </p>
                 <SocialShare
-                  shareText={`I just earned the "${badge.title}" badge on Hamplard! Check out my learning milestone.`}
+                  shareText={`I just earned the "${badge.title}" badge on StellarSkills! Check out my learning milestone.`}
                   courseTitle={badge.title}
                   size="sm"
                 />

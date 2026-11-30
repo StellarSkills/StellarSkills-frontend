@@ -87,7 +87,7 @@ function LoginForm() {
   return (
     <div className="w-full max-w-md">
       <Link href="/" className="mb-8 inline-block font-display text-3xl font-bold text-[#26215C]">
-        Hamplard
+        StellarSkills
       </Link>
       <h1 className="mb-2 text-3xl font-bold text-[#26215C]">Welcome back</h1>
       <p className="mb-6 text-sm text-[#554F99]">
@@ -110,14 +110,6 @@ function LoginForm() {
               }`}
               {...register('email')}
             />
-            {errors.email && (
-              <p id="email-error" className="mt-1 text-xs text-red-600">
-                {errors.email.message}
-              </p>
-            )}
-          </div>
-              {...register('email')}
-            />
           </FormField>
 
           <FormField id="password" label="Password" error={errors.password?.message}>
@@ -133,7 +125,6 @@ function LoginForm() {
                     ? 'border-red-400 bg-red-50/40'
                     : 'border-[#D3D0F2] focus:border-[#7F77DD]'
                 }`}
-                className="pr-11"
                 {...register('password')}
               />
               <button
@@ -145,12 +136,6 @@ function LoginForm() {
                 {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
               </button>
             </div>
-            {errors.password && (
-              <p id="password-error" className="mt-1 text-xs text-red-600">
-                {errors.password.message}
-              </p>
-            )}
-          </div>
           </FormField>
 
           <div className="flex items-center justify-between gap-3">
@@ -214,7 +199,7 @@ function LoginForm() {
       </form>
 
       <p className="mt-6 text-sm text-[#554F99]">
-        New to Hamplard?{' '}
+        New to StellarSkills?{' '}
         <Link href="/signup" className="font-semibold text-[#3C3489] hover:underline">
           Create an account
         </Link>
@@ -255,7 +240,7 @@ export default function LoginPage() {
               Build practical skills that move your career forward.
             </h2>
             <p className="text-sm leading-relaxed text-[#EEEDFE]">
-              Access guided courses, track progress, and earn trusted certificates with Hamplard.
+              Access guided courses, track progress, and earn trusted certificates with StellarSkills.
             </p>
             <div className="mt-6 grid grid-cols-3 gap-3 text-center">
               {[

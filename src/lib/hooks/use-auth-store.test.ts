@@ -21,8 +21,8 @@ const mockUser: User = {
   avatarUrl: null,
   bio: null,
   role: 'STUDENT',
+  isVerified: false,
   createdAt: '2024-01-01T00:00:00Z',
-  updatedAt: '2024-01-01T00:00:00Z',
 };
 
 function resetStore() {

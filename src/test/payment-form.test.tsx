@@ -46,9 +46,9 @@ vi.mock('@stripe/react-stripe-js', () => {
   };
 
   const stripeInput =
-    (testId: string, withBrand: boolean) =>
-    ({ onChange }: { onChange?: (event: unknown) => void }) =>
-      React.createElement('input', {
+    (testId: string, withBrand: boolean) => {
+      const StripeInput = ({ onChange }: { onChange?: (event: unknown) => void }) =>
+        React.createElement('input', {
         'data-testid': testId,
         onChange: (event: React.ChangeEvent<HTMLInputElement>) => {
           const value = event.target.value;
@@ -59,6 +59,9 @@ vi.mock('@stripe/react-stripe-js', () => {
           });
         },
       });
+      StripeInput.displayName = `StripeInput(${testId})`;
+      return StripeInput;
+    };
 
   return {
     CardNumberElement: stripeInput('card-number', true),
@@ -124,7 +127,7 @@ describe('PaymentForm', () => {
   });
 
   it('renders the card fields, PayPal alternative and secure payment badge', () => {
-    renderForm({ amount: 129.49 });
+    renderForm({ amount: 12949 });
 
     expect(screen.getByTestId('card-number')).toBeInTheDocument();
     expect(screen.getByTestId('card-expiry')).toBeInTheDocument();

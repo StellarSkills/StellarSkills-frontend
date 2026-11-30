@@ -1,8 +1,8 @@
-# Hamplard — Frontend Repo
+# StellarSkills — Frontend Repo
 
 > **Next.js 14 frontend for Africa's practical skills online learning platform**
 
-This is **Repo 3 of 3** in the Hamplard project:
+This is **Repo 3 of 3** in the StellarSkills project:
 
 | Repo | Description |
 |------|-------------|
@@ -31,7 +31,7 @@ This is **Repo 3 of 3** in the Hamplard project:
 
 ## Design System
 
-Hamplard's foundational token system is documented in:
+StellarSkills' foundational token system is documented in:
 
 - `src/styles/tokens.css` (source of truth for CSS variables)
 - `design-system-tokens.md` (hex/RGB usage notes + WCAG checks)
@@ -46,7 +46,7 @@ Hamplard's foundational token system is documented in:
 
 ## Key Features
 
-**Public course marketplace** (`/`) — browse, search, and filter active courses by category and level without signing in. The homepage shows a category pill bar with all eight Hamplard skill areas.
+**Public course marketplace** (`/`) — browse, search, and filter active courses by category and level without signing in. The homepage shows a category pill bar with all eight StellarSkills skill areas.
 
 **Role-aware login** (`/auth/login`) — the login page has a student/instructor toggle. First-time users pick their role here and it is set on their account.
 

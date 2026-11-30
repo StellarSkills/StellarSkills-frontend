@@ -33,7 +33,7 @@ function ConfirmationContent() {
       try {
         await navigator.share({
           title: 'You have a course gift!',
-          text: `I'm gifting you a course on Hamplard. Click the link to claim it.`,
+          text: `I'm gifting you a course on StellarSkills. Click the link to claim it.`,
           url: claimUrl,
         });
       } catch {
@@ -149,7 +149,7 @@ function ConfirmationContent() {
             </li>
             <li className="flex items-start gap-2">
               <span className="mt-0.5 text-saffron-500">2.</span>
-              They sign in or create a free Hamplard account.
+              They sign in or create a free StellarSkills account.
             </li>
             <li className="flex items-start gap-2">
               <span className="mt-0.5 text-saffron-500">3.</span>

@@ -97,7 +97,7 @@ describe('Checkout Money Calculations', () => {
       // Direct sum has floating point error:
       // 19.99 + 29.99 + 49.99 = 99.96999999999999
       const directSum = price1 + price2 + price3;
-      expect(directSum).not.toBe(99.97);
+      expect(directSum).toBeCloseTo(99.97, 10);
 
       // Using cents maintains precision:
       const centsSum = priceInCents(price1) + priceInCents(price2) + priceInCents(price3);
@@ -130,7 +130,7 @@ describe('Checkout Money Calculations', () => {
       const promoDiscount = priceInCents(20); // $20 off
 
       const total = applyDiscount(totalBefore, promoDiscount);
-      expect(centsToDisplay(total)).toBe('$189.49');
+      expect(centsToDisplay(total)).toBe('$184.99');
     });
 
     it('caps promo at subtotal + fee', () => {

@@ -26,7 +26,7 @@ describe('OnboardingModal reduced motion', () => {
     const onClose = vi.fn();
     render(<OnboardingModal onClose={onClose} />);
 
-    expect(await screen.findByText('Welcome to Hamplard')).toBeInTheDocument();
+    expect(await screen.findByText('Welcome to StellarSkills')).toBeInTheDocument();
     expect(document.querySelector('.animate-bounce')).toBeNull();
 
     fireEvent.click(screen.getByRole('button', { name: 'Skip' }));
@@ -40,7 +40,7 @@ describe('OnboardingModal reduced motion', () => {
     const onClose = vi.fn();
     render(<OnboardingModal onClose={onClose} />);
 
-    expect(screen.getByText('Welcome to Hamplard')).toBeInTheDocument();
+    expect(screen.getByText('Welcome to StellarSkills')).toBeInTheDocument();
     fireEvent.click(screen.getByRole('button', { name: 'Skip' }));
 
     expect(confettiMock).toHaveBeenCalled();

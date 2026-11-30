@@ -202,7 +202,6 @@ export function formatBytes(bytes: number): string {
   const exponent = Math.min(units.length - 1, Math.floor(Math.log(bytes) / Math.log(1024)));
   const value = bytes / 1024 ** exponent;
   if (exponent === 0) return `${Math.round(value)} ${units[exponent]}`;
-  if (value >= 10) return `${Math.round(value)} ${units[exponent]}`;
   // Keep up to one decimal, strip a trailing .0
   const rounded = Math.round(value * 10) / 10;
   return `${rounded} ${units[exponent]}`;

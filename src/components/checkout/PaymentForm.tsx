@@ -274,6 +274,7 @@ export function PaymentForm({
           ).map((option) => (
             <label
               key={option.value}
+              htmlFor={`payment-method-${option.value}`}
               className={cn(
                 'flex cursor-pointer items-start gap-3 rounded-xl border p-4 transition-colors',
                 method === option.value
@@ -282,7 +283,9 @@ export function PaymentForm({
               )}
             >
               <input
+                id={`payment-method-${option.value}`}
                 type="radio"
+                aria-label={`${option.label}: ${option.hint}`}
                 name="payment-method"
                 value={option.value}
                 checked={method === option.value}
@@ -572,7 +575,7 @@ export function PaymentForm({
 
           <p className="flex items-center justify-center gap-2 text-xs text-ink-500">
             <ShieldCheck className="h-4 w-4 text-leaf-600" aria-hidden="true" />
-            Secured by Stripe. Card details are encrypted and never touch Hamplard&apos;s servers.
+            Secured by Stripe. Card details are encrypted and never touch StellarSkills&apos;s servers.
           </p>
         </div>
       )}

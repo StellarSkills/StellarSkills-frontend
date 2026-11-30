@@ -122,7 +122,7 @@ export default function GiftClaimPage() {
           </div>
           <h1 className="font-display text-3xl font-bold text-ink-900">You have a gift!</h1>
           <p className="mt-2 text-sm text-ink-500">
-            Someone gifted you a course on Hamplard. Claim it to start learning for free.
+            Someone gifted you a course on StellarSkills. Claim it to start learning for free.
           </p>
         </div>
 
@@ -146,7 +146,7 @@ export default function GiftClaimPage() {
               <div className="min-w-0">
                 <p className="truncate font-semibold text-ink-900">{gift.course.title}</p>
                 <p className="text-xs text-ink-500">
-                  by {gift.course.instructor?.name ?? 'Hamplard Instructor'}
+                  by {gift.course.instructor?.name ?? 'StellarSkills Instructor'}
                 </p>
               </div>
             </div>
@@ -154,7 +154,7 @@ export default function GiftClaimPage() {
 
           {gift?.message && (
             <blockquote className="rounded-xl border-l-4 border-saffron-300 bg-saffron-50 py-3 pl-4 pr-3 text-sm italic text-ink-700">
-              "{gift.message}"
+              &quot;{gift.message}&quot;
             </blockquote>
           )}
 
@@ -185,7 +185,7 @@ export default function GiftClaimPage() {
 
           {!isConnected && (
             <p className="text-center text-xs text-ink-400">
-              You'll be asked to sign in or create a free account first.
+              You&apos;ll be asked to sign in or create a free account first.
             </p>
           )}
         </div>

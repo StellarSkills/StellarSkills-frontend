@@ -120,7 +120,7 @@ export default function InstructorApplicationForm() {
         <textarea
           id="app-bio"
           rows={4}
-          placeholder="Tell us about your background and why you want to teach on Hamplard..."
+          placeholder="Tell us about your background and why you want to teach on StellarSkills..."
           {...register('bio')}
           className="w-full rounded-lg border border-ink-200 p-2 text-sm focus:outline-none focus:ring-2 focus:ring-hamplard-primary resize-none"
         />

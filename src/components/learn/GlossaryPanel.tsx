@@ -171,6 +171,15 @@ export function GlossaryPanel({ glossary, onSelectTerm, className }: GlossaryPan
                   <div
                     key={item.id}
                     onClick={() => onSelectTerm?.(item)}
+                    onKeyDown={(event) => {
+                      if (event.target !== event.currentTarget) return;
+                      if (event.key === 'Enter' || event.key === ' ') {
+                        event.preventDefault();
+                        onSelectTerm?.(item);
+                      }
+                    }}
+                    role={onSelectTerm ? 'button' : undefined}
+                    tabIndex={onSelectTerm ? 0 : undefined}
                     className={cn(
                       'card group relative flex flex-col justify-between overflow-hidden p-5 transition-all hover:border-saffron-300 hover:shadow-md',
                       onSelectTerm && 'cursor-pointer',

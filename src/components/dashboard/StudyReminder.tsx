@@ -28,7 +28,7 @@ interface ReminderSchedule {
 }
 
 const STORAGE_KEY = 'hamplard_study_reminder';
-const DEFAULT_MESSAGE = "Time to learn! Open Hamplard and continue your course.";
+const DEFAULT_MESSAGE = "Time to learn! Open StellarSkills and continue your course.";
 
 const DEFAULT_SCHEDULE: ReminderSchedule = {
   enabled: false,
@@ -103,7 +103,7 @@ export function StudyReminder() {
   const fireReminder = useCallback(
     (msg: string) => {
       if (notifPermission === 'granted' && 'Notification' in window) {
-        new Notification('Hamplard Study Reminder 🎓', {
+        new Notification('StellarSkills Study Reminder 🎓', {
           body: msg,
           icon: '/hamplard-og.svg',
         });
@@ -193,7 +193,7 @@ export function StudyReminder() {
     }
     try {
       const icsData = generateRecurringIcs({
-        title: 'Hamplard Study Time 🎓',
+        title: 'StellarSkills Study Time 🎓',
         description: schedule.message || DEFAULT_MESSAGE,
         days: schedule.days,
         time: schedule.time,
@@ -214,7 +214,7 @@ export function StudyReminder() {
   const googleCalendarUrl =
     schedule.days.length > 0
       ? generateGoogleCalendarUrl({
-          title: 'Hamplard Study Time 🎓',
+          title: 'StellarSkills Study Time 🎓',
           description: schedule.message || DEFAULT_MESSAGE,
           days: schedule.days,
           time: schedule.time,

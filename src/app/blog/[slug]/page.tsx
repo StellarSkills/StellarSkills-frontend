@@ -95,7 +95,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const ogUrl = `/api/og?title=${encodeURIComponent(post.title)}&author=${encodeURIComponent(post.author)}`;
 
   return {
-    title: `${post.title} | Hamplard Blog`,
+    title: `${post.title} | StellarSkills Blog`,
     description: post.excerpt,
     openGraph: {
       title: post.title,
@@ -129,7 +129,7 @@ function ArticleJsonLd({ post }: { post: BlogPost }) {
     datePublished: post.date,
     publisher: {
       '@type': 'Organization',
-      name: 'Hamplard',
+      name: 'StellarSkills',
     },
   };
   return (

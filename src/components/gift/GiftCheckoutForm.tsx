@@ -44,7 +44,7 @@ export function GiftCheckoutForm({
         <div className="min-w-0">
           <p className="truncate text-sm font-semibold text-ink-900">{courseTitle}</p>
           <p className="text-xs text-ink-500">
-            You're gifting this course · ${parseFloat(String(coursePrice)).toFixed(2)} USDC
+            You&apos;re gifting this course · ${parseFloat(String(coursePrice)).toFixed(2)} USDC
           </p>
         </div>
       </div>
@@ -85,15 +85,6 @@ export function GiftCheckoutForm({
             Delivery date <span className="text-red-500">*</span>
           </span>
         </label>
-        <input
-          id="deliveryDate"
-          type="date"
-          min={todayStr}
-          aria-invalid={!!errors.deliveryDate}
-          aria-describedby={errors.deliveryDate ? 'deliveryDate-error deliveryDate-hint' : 'deliveryDate-hint'}
-          className={cn(
-            'input',
-            errors.deliveryDate && 'border-red-400 bg-red-50/40 focus:border-red-400',
         <Controller
           name="deliveryDate"
           control={control}

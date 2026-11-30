@@ -199,7 +199,7 @@ export default function ComponentsDemoClient() {
                     <div>
                       <h3 className="font-semibold text-ink-900">{course.title}</h3>
                       <p className="text-sm text-ink-500">
-                        {course.instructor?.name || 'Hamplard Instructor'} • ${course.price}
+                        {course.instructor?.name || 'StellarSkills Instructor'} • ${course.price}
                       </p>
                     </div>
                     <Button

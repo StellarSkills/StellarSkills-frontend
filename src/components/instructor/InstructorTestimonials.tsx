@@ -19,7 +19,7 @@ const TESTIMONIALS: Testimonial[] = [
     role: 'Master Fashion Designer & Tailor',
     courseCategory: 'Tailoring & Garment Design',
     quote:
-      'Teaching on Hamplard transformed my business. I went from training 5 apprentices locally in Lagos to reaching over 2,500 students across 12 countries.',
+      'Teaching on StellarSkills transformed my business. I went from training 5 apprentices locally in Lagos to reaching over 2,500 students across 12 countries.',
     rating: 5,
   },
   {
@@ -60,7 +60,7 @@ export function InstructorTestimonials() {
             <Quote className="mt-4 h-8 w-8 text-[#7F77DD]/30" />
 
             <p className="mt-2 text-sm leading-relaxed text-[#26215C] font-normal italic">
-              "{t.quote}"
+              &quot;{t.quote}&quot;
             </p>
           </div>
 

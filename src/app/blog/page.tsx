@@ -2,10 +2,10 @@ import Link from 'next/link';
 import { Metadata } from 'next';
 
 export const metadata: Metadata = {
-  title: 'Blog | Hamplard',
+  title: 'Blog | StellarSkills',
   description: 'Articles, guides and inspiration for learners and creative entrepreneurs.',
   openGraph: {
-    title: 'Blog | Hamplard',
+    title: 'Blog | StellarSkills',
     description: 'Articles, guides and inspiration for learners and creative entrepreneurs.',
     type: 'website',
   },

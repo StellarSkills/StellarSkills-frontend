@@ -88,7 +88,7 @@ export function SocialShare({
   const shareUrl = url || (typeof window !== 'undefined' ? window.location.href : '');
   const encodedUrl = encodeURIComponent(shareUrl);
 
-  const achievementText = shareText ?? `I just completed ${courseTitle} on Hamplard! #Hamplard`;
+  const achievementText = shareText ?? `I just completed ${courseTitle} on StellarSkills! #StellarSkills`;
   const encodedAchievementText = encodeURIComponent(achievementText);
 
   const handleCopyLink = async () => {
