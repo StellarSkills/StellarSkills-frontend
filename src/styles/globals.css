@@ -129,7 +129,7 @@
     @apply btn bg-red-600 text-white hover:bg-red-700;
   }
   .btn-leaf {
-    @apply btn bg-leaf-600 text-white hover:bg-leaf-700;
+    @apply btn bg-leaf-700 text-white hover:bg-leaf-800;
   }
   .card {
     @apply rounded-2xl border;

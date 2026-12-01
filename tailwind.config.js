@@ -6,7 +6,7 @@ module.exports = {
       colors: {
         hamplard: {
           deep: '#26215C',
-          primary: '#7F77DD',
+          primary: '#4A42B8',
           lilac: '#EEEDFE',
           white: '#FFFFFF',
           mid: '#3C3489',
@@ -46,7 +46,7 @@ module.exports = {
           50:  '#f8f7f4',
           100: '#f0ede6',
           200: '#e2ddd3',
-          500: '#8b7d6b',
+          500: '#6f614f',
           600: '#6f614f',
           700: '#3d3228',
           900: '#1a1208',
@@ -57,6 +57,7 @@ module.exports = {
           500: '#22c55e',
           600: '#16a34a',
           700: '#15803d',
+          800: '#166534',
         },
       },
       fontFamily: {

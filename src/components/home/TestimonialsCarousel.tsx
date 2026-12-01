@@ -50,7 +50,11 @@ function StarRating({ rating }: { rating: number }) {
   const clampedRating = Math.min(5, Math.max(0, rating));
   
   return (
-    <div className="flex items-center gap-0.5" aria-label={`${clampedRating} out of 5 stars`}>
+    <div
+      className="flex items-center gap-0.5"
+      role="img"
+      aria-label={`${clampedRating} out of 5 stars`}
+    >
       {[1, 2, 3, 4, 5].map((star) => (
         <Star
           key={star}
@@ -97,7 +101,7 @@ function TestimonialCard({ testimonial }: { testimonial: Testimonial }) {
         <div className="flex-1 min-w-0">
           <p className="font-semibold text-ink-900 truncate">{testimonial.name}</p>
           <p className="text-xs text-ink-500 truncate">{testimonial.role}</p>
-          <p className="text-xs text-saffron-600 font-medium truncate mt-0.5">
+          <p className="text-xs text-saffron-700 font-medium truncate mt-0.5">
             {testimonial.courseTaken}
           </p>
           <div className="mt-1.5">
@@ -252,10 +256,10 @@ export function TestimonialsCarousel({
               disabled={prefersReducedMotion}
               aria-label={
                 prefersReducedMotion
-                  ? 'Automatic slide rotation is disabled by your reduced motion preference'
+                  ? 'Pause rotation. Automatic slide rotation is disabled by your reduced motion preference'
                   : isPausedByUser
-                    ? 'Resume automatic slide rotation'
-                    : 'Pause automatic slide rotation'
+                    ? 'Resume rotation'
+                    : 'Pause rotation'
               }
               aria-pressed={isPausedByUser}
               className="mx-auto mt-4 inline-flex min-h-11 items-center gap-2 rounded-lg border border-ink-200 px-4 text-sm font-medium text-ink-700 hover:bg-hamplard-lilac focus:outline-none focus:ring-2 focus:ring-hamplard-primary disabled:cursor-not-allowed disabled:opacity-50"

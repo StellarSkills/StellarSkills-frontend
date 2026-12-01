@@ -746,6 +746,7 @@ export default function LearnPage() {
                       className="h-full rounded-full bg-saffron-500 transition-all duration-150"
                       style={{ width: `${readingProgress}%` }}
                       role="progressbar"
+                      aria-label="Lesson reading progress"
                       aria-valuenow={readingProgress}
                       aria-valuemin={0}
                       aria-valuemax={100}
@@ -824,7 +825,7 @@ export default function LearnPage() {
                   onClick={handlePrintGuide}
                   className="inline-flex items-center gap-1.5 rounded-xl border border-ink-200 bg-white px-3 py-2 text-xs font-medium text-ink-700 hover:bg-ink-50 hover:text-ink-900 transition-colors shadow-sm"
                   title="Print this lesson guide"
-                  aria-label="Print lesson guide"
+                  aria-label="Print guide"
                 >
                   <Printer className="w-4 h-4 text-ink-500" />
                   <span className="hidden sm:inline">Print guide</span>
@@ -836,7 +837,6 @@ export default function LearnPage() {
                   onClick={toggleFocusMode}
                   className="inline-flex items-center gap-1.5 rounded-xl border border-ink-200 bg-white px-3 py-2 text-xs font-medium text-ink-700 hover:bg-ink-50 hover:text-ink-900 transition-colors shadow-sm"
                   title={focusMode ? "Exit Focus Mode (Esc)" : "Enter Focus Mode (F)"}
-                  aria-label="Toggle Focus Mode"
                 >
                   {focusMode ? (
                     <>

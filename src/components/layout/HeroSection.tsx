@@ -94,7 +94,7 @@ export function HeroSection() {
                 type="button"
                 onClick={handleSearch}
                 className="shrink-0 text-white font-bold text-sm px-5 py-2.5 transition-all duration-150 active:scale-[0.98] hover:opacity-90"
-                style={{ backgroundColor: "#7F77DD", borderRadius: "var(--radius-pill)" }}
+                style={{ backgroundColor: "#4A42B8", borderRadius: "var(--radius-pill)" }}
               >
                 Search
               </button>

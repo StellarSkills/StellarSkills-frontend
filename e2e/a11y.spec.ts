@@ -1,6 +1,5 @@
 import AxeBuilder from '@axe-core/playwright';
 import { test, expect, type Page, type Route } from '@playwright/test';
-import { mockCourses } from './fixtures/course';
 
 /**
  * Serious and critical axe violations fail the build; lower-impact findings
@@ -20,13 +19,17 @@ async function expectNoSeriousA11yViolations(page: Page) {
     (violation) =>
       violation.impact === 'serious' || violation.impact === 'critical',
   );
+  const blockingNodes = blocking.flatMap((violation) =>
+    violation.nodes.map((node) => ({
+      id: violation.id,
+      impact: violation.impact,
+      target: node.target,
+      html: node.html,
+      failureSummary: node.failureSummary,
+    })),
+  );
 
-  expect(
-    blocking.map(
-      (violation) =>
-        `${violation.impact}: ${violation.id} — ${violation.help} (${violation.nodes.length} nodes)`,
-    ),
-  ).toEqual([]);
+  expect(blockingNodes, `Axe blockers:\n${JSON.stringify(blockingNodes, null, 2)}`).toEqual([]);
 }
 
 async function fulfillJson(route: Route, data: unknown) {
@@ -35,6 +38,16 @@ async function fulfillJson(route: Route, data: unknown) {
     contentType: 'application/json',
     body: JSON.stringify({ success: true, data }),
   });
+}
+
+async function authenticateTestUser(page: Page) {
+  await page.context().addCookies([
+    {
+      name: 'hamplard_token',
+      value: 'a11y-test-token',
+      url: 'http://localhost:3001',
+    },
+  ]);
 }
 
 const course = {
@@ -71,8 +84,10 @@ const course = {
 test.describe('Accessibility @a11y', () => {
   test('homepage has no serious axe violations', async ({ page }) => {
     await page.route('**/api/v1/courses**', async (route) => {
-      const courses = Object.values(mockCourses);
-      await fulfillJson(route, { courses, total: courses.length, page: 1, limit: 10 });
+      await fulfillJson(route, {
+        data: [course],
+        meta: { total: 1, page: 1, limit: 10, totalPages: 1 },
+      });
     });
     await page.route('**/api/v1/categories**', async (route) => fulfillJson(route, []));
     await page.route('**/api/v1/bundles**', async (route) => fulfillJson(route, []));
@@ -91,6 +106,7 @@ test.describe('Accessibility @a11y', () => {
   });
 
   test('learn page has no serious axe violations', async ({ page }) => {
+    await authenticateTestUser(page);
     await page.route('**/api/v1/courses/**', async (route) => fulfillJson(route, course));
     await page.route('**/api/v1/enrollments/**', async (route) =>
       fulfillJson(route, {
@@ -104,11 +120,14 @@ test.describe('Accessibility @a11y', () => {
     );
 
     await page.goto(`/dashboard/courses/${course.id}/learn`);
-    await page.getByText('Course content').first().waitFor({ timeout: 15000 });
+    await page.getByRole('heading', { level: 1, name: 'Introduction' }).waitFor({
+      timeout: 15000,
+    });
     await expectNoSeriousA11yViolations(page);
   });
 
   test('checkout page has no serious axe violations', async ({ page }) => {
+    await authenticateTestUser(page);
     await page.route('**/api/v1/cart/**', async (route) =>
       fulfillJson(route, { items: [], subtotal: 0, discount: 0, total: 0 }),
     );

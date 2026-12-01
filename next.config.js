@@ -88,6 +88,9 @@ const noReferrerHeader = { key: 'Referrer-Policy', value: 'no-referrer' };
 
 const nextConfig = {
   reactStrictMode: true,
+  experimental: {
+    serverComponentsExternalPackages: ['isomorphic-dompurify'],
+  },
   compiler: {
     removeConsole: process.env.NODE_ENV === 'production' ? { exclude: ['error'] } : false,
   },

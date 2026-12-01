@@ -51,14 +51,21 @@ export default defineConfig({
     },
   ],
 
-  webServer: {
-    command: 'npm run dev -- --port 3001',
-    // The home page depends on live SEO data, so use a stable route as the
-    // readiness probe for the local E2E server.
-    url: 'http://localhost:3001/login',
-    reuseExistingServer: !process.env.CI,
-    timeout: 120000,
-  },
+  webServer: [
+    {
+      command: 'node e2e/mock-api-server.mjs',
+      url: 'http://localhost:3010/api/v1/health',
+      reuseExistingServer: !process.env.CI,
+      timeout: 120000,
+    },
+    {
+      command: 'npm run dev -- --port 3001',
+      url: 'http://localhost:3001/login',
+      env: { NEXT_PUBLIC_API_URL: 'http://localhost:3010/api/v1' },
+      reuseExistingServer: !process.env.CI,
+      timeout: 120000,
+    },
+  ],
 
   timeout: 30000,
   expect: {

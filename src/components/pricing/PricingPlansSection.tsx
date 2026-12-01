@@ -185,7 +185,7 @@ export function PricingPlansSection({
                   <span
                     className={cn(
                       'rounded-full px-3 py-1 text-xs font-semibold uppercase tracking-[0.2em]',
-                      plan.featured ? 'bg-white/10 text-[#EEEDFE]' : 'bg-[#F4F2FF] text-[#7F77DD]',
+                      plan.featured ? 'bg-white/10 text-[#EEEDFE]' : 'bg-[#F4F2FF] text-[#4A42B8]',
                     )}
                   >
                     {badgeText}
@@ -216,7 +216,7 @@ export function PricingPlansSection({
                   <p
                     className={cn(
                       'mt-1 text-sm',
-                      plan.featured ? 'text-[#CFCBFF]' : 'text-[#7F77DD]',
+                        plan.featured ? 'text-[#CFCBFF]' : 'text-[#4A42B8]',
                     )}
                   >
                     Save {savingsPct}% vs. monthly billing.
@@ -241,7 +241,7 @@ export function PricingPlansSection({
                             'mt-0.5 inline-flex h-5 w-5 items-center justify-center rounded-full',
                             plan.featured
                               ? 'bg-white/10 text-[#CFCBFF]'
-                              : 'bg-[#F4F2FF] text-[#7F77DD]',
+                              : 'bg-[#F4F2FF] text-[#4A42B8]',
                           )}
                         >
                           <X className="h-3.5 w-3.5" aria-hidden="true" />
@@ -278,7 +278,7 @@ export function PricingPlansSection({
         {showFAQ && (
           <div className="rounded-[28px] border border-[#D5D2F6] bg-[#FAF9FF] p-6 sm:p-8">
             <div className="mb-6 max-w-2xl">
-              <p className="text-sm font-semibold uppercase tracking-[0.24em] text-[#7F77DD]">
+              <p className="text-sm font-semibold uppercase tracking-[0.24em] text-[#4A42B8]">
                 Frequently asked questions
               </p>
               <h3 className="mt-2 text-2xl font-semibold text-[#26215C]">

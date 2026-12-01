@@ -132,7 +132,7 @@ export function TopBar() {
               <Link href="/login" className="rounded-lg px-4 py-2 text-sm font-medium text-white hover:bg-[#3C3489]">
                 Login
               </Link>
-              <Link href="/signup" className="rounded-lg bg-[#7F77DD] px-4 py-2 text-sm font-semibold text-white hover:bg-[#3C3489]">
+              <Link href="/signup" className="rounded-lg bg-[#4A42B8] px-4 py-2 text-sm font-semibold text-white hover:bg-[#3C3489]">
                 Signup
               </Link>
             </>
@@ -141,7 +141,7 @@ export function TopBar() {
               <Link href="/notifications" className="relative rounded-lg p-2 text-white hover:bg-[#3C3489]" aria-label="Notifications">
                 <Bell className="h-5 w-5" />
                 {unreadCount > 0 && (
-                  <span className="absolute -right-0.5 -top-0.5 flex min-h-5 min-w-5 items-center justify-center rounded-full bg-[#7F77DD] px-1 text-[10px] font-semibold text-white">
+                  <span className="absolute -right-0.5 -top-0.5 flex min-h-5 min-w-5 items-center justify-center rounded-full bg-[#4A42B8] px-1 text-[10px] font-semibold text-white">
                     {unreadCount > 9 ? '9+' : unreadCount}
                   </span>
                 )}
@@ -150,7 +150,7 @@ export function TopBar() {
                 <ShoppingCart className="h-5 w-5" />
               </Link>
               <Link href="/dashboard/courses" className="flex items-center gap-2 rounded-full bg-[#3C3489] px-2 py-1.5 pr-3 text-sm font-medium hover:bg-[#7F77DD]">
-                <span className="inline-flex h-7 w-7 items-center justify-center rounded-full bg-[#7F77DD] text-xs font-semibold text-white">
+                <span className="inline-flex h-7 w-7 items-center justify-center rounded-full bg-[#4A42B8] text-xs font-semibold text-white">
                   {avatarText}
                 </span>
                 <span className="max-w-24 truncate">{user?.name ?? shortAddress(address ?? '')}</span>
@@ -165,7 +165,7 @@ export function TopBar() {
               <UserCircle2 className="h-5 w-5" />
             </Link>
           ) : (
-            <Link href="/login" className="rounded-lg bg-[#7F77DD] px-3 py-2 text-sm font-semibold text-white">
+            <Link href="/login" className="rounded-lg bg-[#4A42B8] px-3 py-2 text-sm font-semibold text-white">
               Login
             </Link>
           )}
@@ -205,7 +205,7 @@ export function TopBar() {
                 <Link href="/login" className="rounded-lg border border-[#7F77DD] px-4 py-2 text-center text-sm font-medium text-white">
                   Login
                 </Link>
-                <Link href="/signup" className="rounded-lg bg-[#7F77DD] px-4 py-2 text-center text-sm font-semibold text-white hover:bg-[#3C3489]">
+                <Link href="/signup" className="rounded-lg bg-[#4A42B8] px-4 py-2 text-center text-sm font-semibold text-white hover:bg-[#3C3489]">
                   Signup
                 </Link>
               </>
@@ -217,7 +217,7 @@ export function TopBar() {
                 <Link href="/dashboard/courses" className="rounded-lg border border-[#3C3489] px-4 py-2 text-sm font-medium text-white">
                   Cart
                 </Link>
-                <Link href="/dashboard/courses" className="rounded-lg bg-[#7F77DD] px-4 py-2 text-sm font-semibold text-white">
+                <Link href="/dashboard/courses" className="rounded-lg bg-[#4A42B8] px-4 py-2 text-sm font-semibold text-white">
                   My Account
                 </Link>
               </>

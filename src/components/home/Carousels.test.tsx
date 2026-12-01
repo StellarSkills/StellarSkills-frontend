@@ -183,9 +183,9 @@ describe('accessible carousels', () => {
     render(<TestimonialsCarousel testimonials={testimonials} />);
 
     const user = userEvent.setup();
-    await user.click(screen.getByRole('button', { name: 'Pause automatic slide rotation' }));
+    await user.click(screen.getByRole('button', { name: 'Pause rotation' }));
     expect(
-      screen.getByRole('button', { name: 'Resume automatic slide rotation' }),
+      screen.getByRole('button', { name: 'Resume rotation' }),
     ).toHaveAttribute('aria-pressed', 'true');
 
     fireEvent.keyDown(screen.getByRole('group', { name: 'Testimonial slides' }), {
@@ -214,7 +214,7 @@ describe('accessible carousels', () => {
     ).toBeInTheDocument();
     expect(
       screen.getByRole('button', {
-        name: 'Automatic slide rotation is disabled by your reduced motion preference',
+        name: 'Pause rotation. Automatic slide rotation is disabled by your reduced motion preference',
       }),
     ).toBeDisabled();
 

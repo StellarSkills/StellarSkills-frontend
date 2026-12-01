@@ -43,7 +43,7 @@ function NewsletterForm() {
 
   if (status === 'success') {
     return (
-      <p className="text-sm font-medium text-[#7F77DD]" role="status">
+      <p className="text-sm font-medium text-[#CFCBFF]" role="status">
         You&apos;re in! Thanks for subscribing — great things are heading your way.
       </p>
     );
@@ -85,7 +85,7 @@ function NewsletterForm() {
       <button
         type="submit"
         disabled={status === 'loading'}
-        className="inline-flex items-center justify-center rounded-lg bg-[#7F77DD] px-4 py-2 text-sm font-semibold text-white transition hover:bg-[#6B63C9] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#7F77DD] disabled:opacity-60"
+        className="inline-flex items-center justify-center rounded-lg bg-[#4A42B8] px-4 py-2 text-sm font-semibold text-white transition hover:bg-[#3C3489] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#4A42B8] disabled:opacity-60"
       >
         {status === 'loading' ? 'Subscribing…' : 'Subscribe'}
       </button>

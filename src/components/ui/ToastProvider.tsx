@@ -153,7 +153,12 @@ export function ToastProvider({ children }: { children: React.ReactNode }) {
   return (
     <ToastContext.Provider value={value}>
       {children}
-      <div className="pointer-events-none fixed right-4 top-4 z-[80] flex flex-col gap-3" aria-live="polite" aria-label="Notifications">
+      <div
+        className="pointer-events-none fixed right-4 top-4 z-[80] flex flex-col gap-3"
+        role="region"
+        aria-live="polite"
+        aria-label="Notifications"
+      >
         {visibleToasts.map((toast) => (
           <ToastCard key={toast.id} toast={toast} onDismiss={dismiss} />
         ))}
